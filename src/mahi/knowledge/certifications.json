@@ -1,0 +1,39 @@
+{
+  "certifications": [
+    {
+      "name": "Microsoft Data Fundamentals",
+      "organization": "Microsoft",
+      "year": "2026",
+      "verification": "",
+      "credentialId": ""
+    },
+    {
+      "name": "Oracle SQL Foundations",
+      "organization": "Oracle",
+      "year": "2026",
+      "verification": "",
+      "credentialId": ""
+    },
+    {
+      "name": "ExcelR Data Science Program",
+      "organization": "ExcelR Solutions",
+      "year": "2026",
+      "verification": "",
+      "credentialId": ""
+    },
+    {
+      "name": "Deloitte Data Analytics Job Simulation",
+      "organization": "Deloitte",
+      "year": "2026",
+      "verification": "",
+      "credentialId": ""
+    },
+    {
+      "name": "IBM Data Science Professional Certificate",
+      "organization": "IBM",
+      "year": "2025",
+      "verification": "",
+      "credentialId": ""
+    }
+  ]
+}
