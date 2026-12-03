@@ -6,18 +6,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-const MahiAI = lazy(() => import("../components/site/MahiAI").then((m) => ({ default: m.MahiAI })));
-const AdminOverlay = lazy(() =>
-  import("../components/site/mahi/AdminOverlay").then((m) => ({
-    default: m.AdminOverlay,
-  })),
-);
 
 function NotFoundComponent() {
   return (
@@ -41,7 +35,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -84,29 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mahesh Kale — Data Analyst & MIS Executive" },
-      {
-        name: "description",
-        content:
-          "Mahesh Kale uses SQL, Power BI, Advanced Excel and Python for analysis, MIS reporting, KPI dashboards and reporting automation.",
-      },
       { name: "author", content: "Mahesh Kale" },
-      { property: "og:title", content: "Mahesh Kale — Data Analyst & MIS Executive" },
-      {
-        property: "og:description",
-        content:
-          "SQL, Power BI, Advanced Excel and Python for analysis, MIS reporting, KPI dashboards and reporting automation.",
-      },
-      { property: "og:site_name", content: "Mahesh Kale Analytics Operating System" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-
-      { name: "twitter:title", content: "Mahesh Kale — Data Analyst & MIS Executive" },
-      {
-        name: "twitter:description",
-        content:
-          "SQL, Power BI, Advanced Excel and Python for analysis, MIS reporting, KPI dashboards and reporting automation.",
-      },
+      { name: "theme-color", content: "#0e121a" },
     ],
     links: [
       {
@@ -149,10 +122,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <Suspense fallback={null}>
-        <MahiAI />
-        <AdminOverlay />
-      </Suspense>
     </QueryClientProvider>
   );
 }

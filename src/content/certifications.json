@@ -1,0 +1,45 @@
+{
+  "_note": "kind must be one of: professional-certification, course-certificate, training-program, job-simulation. Entries with verified=false are not shown.",
+  "certifications": [
+    {
+      "name": "Microsoft Data Fundamentals",
+      "issuer": "Microsoft",
+      "kind": "professional-certification",
+      "year": "2026",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": false,
+      "pendingNote": "Confirm the exact credential (e.g. Azure Data Fundamentals DP-900 exam vs a Microsoft Learn course) and add the verification URL."
+    },
+    {
+      "name": "Oracle SQL Foundations",
+      "issuer": "Oracle",
+      "kind": "course-certificate",
+      "year": "2026",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": false,
+      "pendingNote": "Confirm the exact Oracle credential name and type, and add the verification URL."
+    },
+    {
+      "name": "IBM Data Science Professional Certificate",
+      "issuer": "IBM (Coursera)",
+      "kind": "course-certificate",
+      "year": "2025",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": false,
+      "pendingNote": "Add the Coursera verification URL."
+    },
+    {
+      "name": "Data Analytics Job Simulation",
+      "issuer": "Deloitte (via Forage)",
+      "kind": "job-simulation",
+      "year": "2026",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": false,
+      "pendingNote": "This is a Forage job simulation, not a professional certification. Add the Forage completion certificate URL."
+    }
+  ]
+}

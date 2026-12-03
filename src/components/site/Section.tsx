@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { useSectionRegistration } from "@/mahi/useSectionRegistration";
-import { inView, revealUp, stagger } from "@/lib/motion";
+import { inView, revealUp } from "@/lib/motion";
 
 export function Section({
   id,
@@ -10,57 +9,40 @@ export function Section({
   description,
   children,
   className = "",
-  navTitle,
 }: {
-  id?: string;
+  id: string;
   eyebrow?: string;
-  title?: ReactNode;
+  title: string;
   description?: ReactNode;
   children: ReactNode;
   className?: string;
-  navTitle?: string;
 }) {
-  const registrationTitle = navTitle ?? (typeof title === "string" ? title : (eyebrow ?? id ?? ""));
-  const ref = useSectionRegistration<HTMLElement>(id, registrationTitle);
-  const headingId = id && title ? `${id}-title` : undefined;
+  const headingId = `${id}-title`;
   return (
-    <motion.section
-      ref={ref}
+    <section
       id={id}
       aria-labelledby={headingId}
-      aria-label={!headingId && registrationTitle ? registrationTitle : undefined}
-      initial="hidden"
-      whileInView="visible"
-      viewport={inView}
-      variants={stagger(0, 0.1)}
-      className={`control-section relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28 ${className}`}
+      className={`relative mx-auto w-full max-w-7xl scroll-mt-16 px-5 py-16 sm:px-8 md:py-24 ${className}`}
     >
-      {(eyebrow || title || description) && (
-        <motion.header
-          variants={revealUp}
-          className="mb-12 grid gap-5 border-t border-border pt-5 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-12"
+      <motion.header
+        variants={revealUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={inView}
+        className="mb-10 max-w-3xl md:mb-14"
+      >
+        {eyebrow && <p className="label-mono text-primary">{eyebrow}</p>}
+        <h2
+          id={headingId}
+          className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl"
         >
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-            {eyebrow}
-          </div>
-          <div className="max-w-4xl">
-            {title && (
-              <h2
-                id={headingId}
-                className="font-display text-4xl font-bold leading-[1.02] sm:text-5xl md:text-6xl"
-              >
-                {title}
-              </h2>
-            )}
-            {description && (
-              <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-                {description}
-              </p>
-            )}
-          </div>
-        </motion.header>
-      )}
+          {title}
+        </h2>
+        {description && (
+          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">{description}</p>
+        )}
+      </motion.header>
       {children}
-    </motion.section>
+    </section>
   );
 }

@@ -1,8 +1,6 @@
-import { motion } from "motion/react";
-import { Download, Menu, Radio } from "lucide-react";
+import { Download, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { knowledgeBase } from "@/mahi/knowledgeBase";
 import {
   Sheet,
   SheetClose,
@@ -11,124 +9,109 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-
-const links = [
-  ["#top", "Home", "01"],
-  ["#snapshot", "Profile", "02"],
-  ["#work-preview", "Work", "04"],
-  ["#projects", "Cases", "05"],
-  ["#mis", "MIS", "06"],
-  ["#experience", "Experience", "07"],
-  ["#stack", "Toolkit", "08"],
-  ["#credentials", "Credentials", "10"],
-  ["#contact", "Contact", "12"],
-] as const;
+import { hasResume, profile, resume } from "@/content";
+import { navItems } from "./navItems";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#top");
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   useEffect(() => {
-    const sections = links
-      .map(([href]) => document.querySelector<HTMLElement>(href))
-      .filter((section): section is HTMLElement => Boolean(section));
+    const sections = navItems
+      .map(({ href }) => document.querySelector<HTMLElement>(href))
+      .filter((el): el is HTMLElement => Boolean(el));
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
-          .filter((entry) => entry.isIntersecting)
+          .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(`#${visible.target.id}`);
       },
-      { rootMargin: "-18% 0px -62% 0px", threshold: [0, 0.15, 0.4] },
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.2, 0.5] },
     );
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
+
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.55 }}
-      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${scrolled ? "border-border bg-background/94" : "border-transparent bg-background/55"}`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${scrolled ? "border-border bg-background/92" : "border-transparent bg-background/60"}`}
     >
       <nav
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
-        aria-label="Primary navigation"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+        aria-label="Primary"
       >
-        <a
-          href="#top"
-          className="flex min-w-0 items-center gap-3"
-          aria-label="Mahesh Kale Analytics Operating System home"
-        >
-          <span className="grid h-8 w-8 place-items-center border border-primary/50 bg-primary/10 text-primary">
-            <Radio className="h-4 w-4" />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate font-display text-sm font-bold uppercase">
-              Mahesh Kale
-            </span>
-            <span className="block font-mono text-[8px] uppercase tracking-[.16em] text-muted-foreground">
-              Data Lab
-            </span>
-          </span>
+        <a href="#top" className="min-w-0 font-display text-lg font-bold tracking-tight">
+          {profile.displayName}
         </a>
-        <ul className="hidden items-center gap-2 xl:flex">
-          {links.map(([href, label, number]) => (
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navItems.map(({ href, label }) => (
             <li key={href}>
               <a
                 href={href}
                 aria-current={active === href ? "location" : undefined}
-                className={`nav-link group relative py-2 font-mono text-[8px] font-bold uppercase tracking-[.1em] transition-colors hover:text-primary ${active === href ? "is-active text-foreground" : "text-muted-foreground"}`}
+                className="nav-link px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                <span className="mr-1 text-border-strong">{number}</span>
                 {label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
-          <Button asChild variant="outline" size="sm" className="hidden lg:inline-flex">
-            <a href={knowledgeBase.resume.url} download={knowledgeBase.resume.filename}>
-              <Download /> Resume
-            </a>
-          </Button>
+        <div className="flex items-center gap-2">
+          {hasResume && (
+            <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+              <a href={resume.url} download={resume.filename}>
+                <Download /> Resume
+              </a>
+            </Button>
+          )}
           <Sheet>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
                 size="icon"
-                className="min-h-11 min-w-11 xl:hidden"
+                className="min-h-11 min-w-11 lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent className="border-border bg-background/98 p-8">
-              <SheetTitle className="font-display uppercase">Analytics OS</SheetTitle>
-              <SheetDescription>Navigate Mahesh Kale&apos;s analytics portfolio.</SheetDescription>
-              <div className="mt-10 grid gap-1">
-                {links.map(([href, label, number]) => (
-                  <SheetClose key={href} asChild>
-                    <a
-                      href={href}
-                      aria-current={active === href ? "location" : undefined}
-                      className={`grid grid-cols-[36px_1fr] items-center border-b py-3 font-display text-lg font-bold uppercase transition-colors ${active === href ? "border-primary text-primary" : "border-border"}`}
-                    >
-                      <span className="font-mono text-[9px] text-primary">{number}</span>
-                      {label}
-                    </a>
-                  </SheetClose>
+            <SheetContent className="border-border bg-background p-6">
+              <SheetTitle className="font-display text-xl">Menu</SheetTitle>
+              <SheetDescription className="sr-only">Jump to a section</SheetDescription>
+              <ul className="mt-6 grid">
+                {navItems.map(({ href, label }) => (
+                  <li key={href}>
+                    <SheetClose asChild>
+                      <a
+                        href={href}
+                        aria-current={active === href ? "location" : undefined}
+                        className={`block border-b border-border py-3.5 text-lg font-medium ${active === href ? "text-primary" : "text-foreground"}`}
+                      >
+                        {label}
+                      </a>
+                    </SheetClose>
+                  </li>
                 ))}
-              </div>
+              </ul>
+              {hasResume && (
+                <Button asChild className="mt-6 w-full">
+                  <a href={resume.url} download={resume.filename}>
+                    <Download /> Download resume
+                  </a>
+                </Button>
+              )}
             </SheetContent>
           </Sheet>
         </div>
       </nav>
-    </motion.header>
+    </header>
   );
 }

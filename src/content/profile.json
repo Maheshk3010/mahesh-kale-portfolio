@@ -1,0 +1,27 @@
+{
+  "fullName": "Mahesh Sakharam Kale",
+  "displayName": "Mahesh Kale",
+  "headline": "Data Analyst · MIS & Reporting Analyst",
+  "summary": "I use SQL, Power BI, Advanced Excel and Python to clean, validate and analyse business data, and to turn it into KPI reports and dashboards that managers can act on.",
+  "location": "Pune, Maharashtra, India",
+  "availability": "Open to work · Immediately available",
+  "targetRoles": [
+    "Data Analyst",
+    "MIS Analyst / MIS Executive",
+    "Power BI Analyst",
+    "BI Analyst",
+    "Reporting Analyst",
+    "Data Operations Analyst",
+    "Operations Analyst",
+    "Junior Business Analyst"
+  ],
+  "coreTools": ["SQL", "Power BI", "Advanced Excel", "Python"],
+  "focusAreas": [
+    "MIS reporting",
+    "KPI dashboards",
+    "Data cleaning",
+    "Data validation",
+    "Data reconciliation",
+    "Business intelligence"
+  ]
+}

@@ -1,10 +1,13 @@
+import { profile } from "@/content";
+
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-8 font-mono text-[9px] uppercase tracking-[.14em] text-muted-foreground sm:px-8 md:flex-row">
-        <span>Mahesh Kale / Data Intelligence Lab</span>
-        <span>Data Analyst · MIS Executive · Pune</span>
-        <span>© {new Date().getFullYear()}</span>
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-8 text-sm text-muted-foreground sm:px-8 md:flex-row">
+        <span>
+          © {new Date().getFullYear()} {profile.displayName}
+        </span>
+        <span>{profile.headline} · Pune, India</span>
       </div>
     </footer>
   );

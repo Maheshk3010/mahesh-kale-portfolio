@@ -1,0 +1,6 @@
+{
+  "_howTo": "Put the real PDF at public/resume/Mahesh_Kale_Resume.pdf, then set url to /resume/Mahesh_Kale_Resume.pdf. While url is empty, all resume download buttons stay hidden.",
+  "url": "",
+  "filename": "Mahesh_Kale_Resume.pdf",
+  "updated": ""
+}

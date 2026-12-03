@@ -1,105 +1,86 @@
 import { motion } from "motion/react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Section } from "./Section";
-import { SectionTransition } from "./SectionTransition";
-import { capabilityGroups, supportingCapabilities } from "@/mahi/portfolio";
+import { projects } from "@/content";
 import { inView, revealUp, stagger } from "@/lib/motion";
+import { Section } from "./Section";
+
+const groups = [
+  {
+    name: "SQL",
+    match: ["SQL", "MySQL"],
+    items: ["Joins", "CTEs", "Window functions", "Group by & aggregations", "Subqueries"],
+  },
+  {
+    name: "Power BI",
+    match: ["Power BI", "DAX", "Power Query"],
+    items: ["DAX measures", "Power Query", "Data modelling", "KPI dashboards", "Drill-through"],
+  },
+  {
+    name: "Advanced Excel",
+    match: ["Advanced Excel"],
+    items: [
+      "Pivot tables",
+      "XLOOKUP / INDEX-MATCH",
+      "SUMIFS / COUNTIFS",
+      "MIS reports",
+      "Data validation",
+    ],
+  },
+  {
+    name: "Python",
+    match: ["Python", "Pandas", "NumPy"],
+    items: ["Pandas", "NumPy", "Data cleaning", "EDA", "Automation scripts"],
+  },
+];
 
 export function Skills() {
-  const [activeSkill, setActiveSkill] = useState(capabilityGroups[0]?.verb ?? "SQL");
-  const active =
-    capabilityGroups.find((group) => group.verb === activeSkill) ?? capabilityGroups[0];
-  if (!active) return null;
+  const completed = projects.filter((p) => p.status === "completed");
   return (
-    <>
-      <SectionTransition label="Capability map initialized" />
-      <Section
-        id="stack"
-        eyebrow="08 / Applied capability network"
-        title="Analyst toolkit"
-        description="Core analytical tools connected to working methods and portfolio applications."
-        className="toolkit-scene"
+    <Section
+      id="skills"
+      eyebrow="Skills"
+      title="Core tools"
+      description="The four tools I use most, and the completed projects that use each one."
+    >
+      <motion.div
+        variants={stagger(0, 0.06)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={inView}
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
-        <div className="toolkit-network grid overflow-hidden border-y border-border lg:grid-cols-[.78fr_1.22fr]">
-          <motion.div
-            variants={stagger(0.04, 0.06)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={inView}
-            className="relative grid grid-cols-2 gap-px bg-border p-px"
-          >
-            <div className="analytics-core-node pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center border border-primary bg-background text-center font-mono text-[9px] font-bold uppercase text-primary sm:grid">
-              Analytics
-              <br />
-              Core
-            </div>
-            {capabilityGroups.map(({ verb }, index) => (
-              <motion.div key={verb} variants={revealUp}>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => setActiveSkill(verb)}
-                  aria-pressed={activeSkill === verb}
-                  className={`toolkit-node h-32 w-full justify-start bg-background p-4 text-left sm:h-44 ${activeSkill === verb ? "is-selected" : ""}`}
-                >
-                  <span>
-                    <span className="block font-mono text-[8px] text-muted-foreground">
-                      CORE / 0{index + 1}
+        {groups.map((g) => {
+          const usedIn = completed.filter((p) => p.tools.some((t) => g.match.includes(t)));
+          return (
+            <motion.div key={g.name} variants={revealUp} className="glass-card flex flex-col p-5">
+              <h3 className="font-display text-xl font-bold">{g.name}</h3>
+              <ul className="mt-4 grid gap-2 text-sm">
+                {g.items.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-primary" aria-hidden="true">
+                      ›
                     </span>
-                    <span className="mt-3 block whitespace-normal font-display text-lg font-bold uppercase text-foreground">
-                      {verb}
-                    </span>
-                  </span>
-                </Button>
-              </motion.div>
-            ))}
-          </motion.div>
-          <motion.div
-            key={active.verb}
-            initial={{ opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-surface p-5 sm:p-8 lg:border-l"
-          >
-            <p className="font-mono text-[8px] font-bold uppercase tracking-[.14em] text-success">
-              Active capability
-            </p>
-            <h3 className="mt-3 font-display text-3xl font-bold uppercase">{active.verb}</h3>
-            <div className="mt-7 grid grid-cols-2 gap-px bg-border">
-              {active.tools.map((tool) => (
-                <div
-                  key={tool}
-                  className="min-h-16 bg-background p-3 font-mono text-[9px] font-bold uppercase"
-                >
-                  {tool}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              {usedIn.length > 0 && (
+                <div className="mt-5 border-t border-border pt-4">
+                  <p className="label-mono text-muted-foreground">Used in</p>
+                  <ul className="mt-2 grid gap-1 text-sm">
+                    {usedIn.map((p) => (
+                      <li key={p.slug}>
+                        <a href={`#${p.slug}`} className="text-primary hover:underline">
+                          {p.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            </div>
-            <div className="mt-8 border-l-2 border-success pl-5">
-              <p className="font-mono text-[8px] uppercase tracking-[.14em] text-primary">
-                Applied to
-              </p>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{active.context}</p>
-            </div>
-          </motion.div>
-        </div>
-        <div className="mt-8 grid gap-4 border-y border-border py-5 sm:grid-cols-[180px_1fr] sm:items-start">
-          <p className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-success">
-            Supporting capabilities
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-3">
-            {supportingCapabilities.map((capability) => (
-              <span
-                key={capability}
-                className="font-mono text-[9px] font-bold uppercase text-foreground"
-              >
-                <span className="mr-2 text-primary">+</span>
-                {capability}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Section>
-    </>
+              )}
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </Section>
   );
 }

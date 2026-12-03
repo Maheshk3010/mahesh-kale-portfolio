@@ -2,36 +2,30 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
-import { ProfessionalSnapshot } from "@/components/site/ProfessionalSnapshot";
-import { AnalyticsSnapshot } from "@/components/site/AnalyticsSnapshot";
-import { RealWorkPreview } from "@/components/site/RealWorkPreview";
+import { About } from "@/components/site/About";
 import { Projects } from "@/components/site/Projects";
-import { Dashboard } from "@/components/site/Dashboard";
+import { MisWorkflow } from "@/components/site/MisWorkflow";
 import { Experience } from "@/components/site/Experience";
 import { Skills } from "@/components/site/Skills";
-import { TechnicalArchive } from "@/components/site/TechnicalArchive";
 import { Certifications } from "@/components/site/Certifications";
-import { About } from "@/components/site/About";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { ScrollSignal } from "@/components/site/ScrollSignal";
-import { site } from "@/mahi/portfolio";
+import { contact, profile, site } from "@/content";
 
+// All page-level SEO lives here (title, description, canonical, Open Graph, Twitter, JSON-LD).
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: site.title },
       { name: "description", content: site.description },
-      {
-        name: "keywords",
-        content:
-          "Mahesh Kale, Data Analyst, MIS Executive, Reporting Analyst, BI Analyst, SQL, Power BI, Advanced Excel, MIS Reporting, KPI Reporting, Pune",
-      },
+      { property: "og:site_name", content: profile.displayName },
       { property: "og:title", content: site.title },
       { property: "og:description", content: site.description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: "profile" },
       { property: "og:url", content: `${site.url}/` },
       { property: "og:image", content: site.image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: site.title },
       { name: "twitter:description", content: site.description },
@@ -44,28 +38,18 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
-          name: "Mahesh Sakharam Kale",
+          name: profile.fullName,
           url: `${site.url}/`,
-          image: site.image,
-          jobTitle: ["Data Analyst", "MIS Executive"],
+          image: `${site.url}/images/mahesh-kale-800.jpg`,
+          jobTitle: "Data Analyst",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Pune",
             addressRegion: "Maharashtra",
             addressCountry: "IN",
           },
-          sameAs: ["https://github.com/Maheshk3010", "https://www.linkedin.com/in/maheshkale3010/"],
-          knowsAbout: [
-            "SQL",
-            "Power BI",
-            "Advanced Excel",
-            "Python",
-            "MIS Reporting",
-            "KPI Reporting",
-            "Data Validation",
-            "Data Reconciliation",
-            "Business Reporting",
-          ],
+          sameAs: [contact.github, contact.linkedin],
+          knowsAbout: [...profile.coreTools, ...profile.focusAreas],
         }),
       },
     ],
@@ -82,23 +66,18 @@ function Index() {
       >
         Skip to main content
       </a>
+      <Nav />
       <main id="main-content" className="relative min-h-screen text-foreground">
-        <ScrollSignal />
-        <Nav />
         <Hero />
-        <ProfessionalSnapshot />
-        <AnalyticsSnapshot />
-        <RealWorkPreview />
+        <About />
         <Projects />
-        <Dashboard />
+        <MisWorkflow />
         <Experience />
         <Skills />
-        <TechnicalArchive />
         <Certifications />
-        <About />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
     </MotionConfig>
   );
 }
