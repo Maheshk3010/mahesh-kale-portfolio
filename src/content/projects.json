@@ -2,54 +2,378 @@
   "_note": "status = project implementation (owner-confirmed). evidenceStatus = what has been checked: 'verified-run' (re-run end to end), 'verified-notebook' (checked from saved notebook outputs), 'pending-upload' (project files not yet on GitHub; content taken from the owner's README). Never publish numbers without evidence; 'pending' holds unconfirmed claims.",
   "projects": [
     {
+      "slug": "loan-portfolio-collections-mis",
+      "title": "Loan Portfolio & Collections MIS",
+      "tier": "main",
+      "status": "completed",
+      "evidenceStatus": "verified-run",
+      "visible": true,
+      "category": "BFSI · Collections MIS",
+      "summary": "Month-end collections MIS for a fictional NBFC: DPD buckets, GNPA, collection efficiency, NACH bounces, roll rates and vintage curves, with DPD calculated from the payment ledger and reconciled against the loan system's own report.",
+      "problem": "How much of the loan book is overdue or NPA at each month end, are collections really getting worse, and can the loan system's DPD report be trusted?",
+      "objective": "Build the month-end MIS an NBFC collections team uses, calculating every loan's DPD from the EMI schedule and payments rather than copying it from the LMS, and check every number twice.",
+      "dataset": "Synthetic: 10,957 loans (₹148.4 crore disbursed, Jan 2024 – Jun 2025), about 135,000 EMI demand rows and 132,000 payments, Feb 2024 – Dec 2025 month ends (made by the project's own generator for a fictional lender)",
+      "datasetSource": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/src/generate_data.py",
+      "tools": [
+        "Python",
+        "Pandas",
+        "SQL (SQLite)",
+        "Excel (live formulas)",
+        "Matplotlib"
+      ],
+      "implementation": [
+        "Generator for loans, EMI schedules, NACH presentations, payments and an LMS month-end report, with realistic errors added on purpose and counted",
+        "Cleaning with a log of every rule: branch spellings, duplicate rows, payments for unknown loans, zero or negative amounts (43 payments moved to an exception list)",
+        "Month-end DPD and POS for every loan: payments clear the oldest EMI first; POS from the reducing-balance schedule",
+        "Reconciliation of calculated DPD against the LMS report, with a likely cause for every difference",
+        "KPIs: bucket-wise POS (Current, SMA-0/1/2, NPA), GNPA, three collection-efficiency definitions, NACH bounce rate, roll-rate matrix, vintage curves",
+        "Two-proportion tests for the festive-season and Personal Loan policy questions",
+        "SQL cross-check of bucket POS, GNPA, bounces and branch cure rates; Excel MIS with formulas and a Checks sheet; 8 automated tests"
+      ],
+      "findings": [
+        "GNPA rose from 2.3% (Jun 2025) to 5.8% (Dec 2025). NPA amount doubled from ₹2.1 to ₹4.1 crore, but the book also shrank from ₹92.2 to ₹71.2 crore; at the June book size GNPA would be 4.5%, so 1.3 of the 3.5 points come from the shrinking book.",
+        "Current-bucket collection efficiency stayed at about 97% every month; total CE fell to 72.2% because old overdue keeps building up. The problem is recovery, not new borrowers.",
+        "Nagpur has 14.0% GNPA and only 18% of its SMA-0 loans cure the next month, against 1.2% and 36% in Kolhapur.",
+        "Festive-season loans look worse overall, but within each channel only DSA loans differ (5.0% vs 3.5% over 30 DPD at 6 months, p = 0.03, borderline after three tests).",
+        "The Personal Loan policy change moved 30+ DPD from 3.8% to 2.8%, but p = 0.149: right direction, not proven yet."
+      ],
+      "results": [
+        "279 loan-months differ from the LMS report: the 120 planted 'DPD not refreshed' errors were all found, the rest trace to bad payment records, and none are left unexplained",
+        "pandas, SQL and Excel agree on every headline number; a fresh install reproduces the same KPIs"
+      ],
+      "limitations": [
+        "Synthetic data: the patterns were put into the generator, so the project shows whether the MIS finds them, not how a real lender performed.",
+        "No write-offs, restructuring or part payments; a real book would show lower GNPA and higher total CE.",
+        "The Power BI dashboard is not built yet; the repository has a build guide."
+      ],
+      "github": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS",
+      "evidence": {
+        "screenshots": [
+          {
+            "src": "/projects/loan-portfolio-collections-mis/01_book_and_asset_quality.webp",
+            "alt": "POS by month with GNPA and 30+ DPD lines",
+            "caption": "Book size and asset quality by month end"
+          },
+          {
+            "src": "/projects/loan-portfolio-collections-mis/02_collection_efficiency.webp",
+            "alt": "Three collection efficiency lines against a 95% target",
+            "caption": "Collection efficiency under three definitions"
+          },
+          {
+            "src": "/projects/loan-portfolio-collections-mis/03_branches.webp",
+            "alt": "Branch GNPA and SMA-0 cure rate bars",
+            "caption": "Branch GNPA and early-bucket cure rate"
+          },
+          {
+            "src": "/projects/loan-portfolio-collections-mis/05_roll_rate_matrix.webp",
+            "alt": "Roll-rate matrix heatmap",
+            "caption": "Roll-rate matrix, Dec 2025"
+          }
+        ],
+        "sqlSample": "-- Share of SMA-0 loans that are Current one month later, last 6 transitions, by branch\nWITH t AS (\n    SELECT l.branch, a.bucket AS from_bucket, b.bucket AS to_bucket\n    FROM loan_month a\n    JOIN loan_month b\n      ON b.loan_id = a.loan_id\n     AND b.month = strftime('%Y-%m', date(a.month || '-01', '+1 month'))\n    JOIN loans l ON l.loan_id = a.loan_id\n    WHERE a.status = 'Active'\n      AND b.month > strftime('%Y-%m', date('2025-12-01', '-6 month'))\n)\nSELECT branch,\n       ROUND(AVG(to_bucket = 'Current'), 4) AS sma0_cure_rate_6m\nFROM t\nWHERE from_bucket = 'SMA-0 (1-30)'\nGROUP BY branch;",
+        "validationNotes": "Every KPI is recalculated in SQL and the run stops if any value differs from pandas. The Excel workbook recalculates the latest month with formulas and its Checks sheet compares them with Python. Tests check that the cleaning log equals the injected error counts, that the LMS reconciliation finds exactly the planted errors, and that every number in the README matches the outputs."
+      },
+      "pending": {}
+    },
+    {
       "slug": "sales-performance-intelligence",
-      "title": "Sales Performance Intelligence",
+      "title": "Sales & Delivery Performance Intelligence",
       "tier": "main",
       "status": "completed",
       "visible": true,
-      "category": "Sales analytics · Business intelligence",
-      "summary": "End-to-end sales analytics workflow that turns raw transactional data into KPI reporting and an interactive Power BI dashboard.",
-      "problem": "How can sales stakeholders monitor performance from one recurring reporting view?",
-      "objective": "Build a decision-ready sales reporting system rather than one-off charts: profile, clean and validate the data, analyse it in SQL, define KPIs and model them in Power BI.",
-      "dataset": "",
-      "datasetSource": "",
-      "tools": ["SQL", "Power BI", "DAX", "Power Query", "Advanced Excel", "Python", "Pandas"],
-      "implementation": [
-        "Data profiling, cleaning and validation of raw sales data (Python/Pandas, Power Query)",
-        "SQL analysis and transformation into reporting-ready tables",
-        "KPI development with DAX measures for Revenue, Profit, Profit Margin, AOV and YoY growth",
-        "Power BI data model and interactive dashboard with KPI cards, slicers, drill-through and trend views",
-        "Advanced Excel for supporting analysis and validation"
+      "category": "Sales analytics · Data warehouse",
+      "summary": "Sales and delivery analysis of about 99,000 real Olist marketplace orders: a star-schema warehouse built in Python, every KPI rebuilt in SQL, and a careful look at whether late deliveries really cause bad reviews.",
+      "problem": "How fast are sales growing, why are orders late, which regions have delivery problems, and how much do late deliveries hurt reviews?",
+      "objective": "Load the raw marketplace tables into a reporting warehouse, check every KPI in SQL, and answer the delivery questions without being fooled by how and when reviews are written.",
+      "dataset": "Olist Brazilian e-commerce: 99,441 orders, 112,650 items, 103,886 payments, 99,224 reviews; analysis window Jan 2017 – Aug 2018 (Kaggle, CC BY-NC-SA 4.0)",
+      "datasetSource": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "tools": [
+        "Python",
+        "Pandas",
+        "SQL (SQLite)",
+        "Star schema",
+        "Excel (live formulas)",
+        "Matplotlib"
       ],
-      "findings": [],
-      "results": [],
-      "limitations": [],
+      "implementation": [
+        "Download with checksum and row-count checks; ETL into a star schema (orders, items, customers, sellers, products, dates)",
+        "Every KPI rebuilt in SQL from the warehouse and compared with pandas",
+        "Delivery analysis against the promised date, by month and state, with a same-seller-state comparison for Rio",
+        "Review analysis that separates reviews written before delivery and compares orders with the same delivery time",
+        "Excel workbook with formulas and a Checks sheet; automated tests"
+      ],
+      "findings": [
+        "Revenue grew from R$3.08M (Jan–Aug 2017) to R$7.34M (Jan–Aug 2018), +138%; Black Friday November 2017 had 63% more orders than October.",
+        "Lateness depends mostly on the promise: orders take a median 10.2 days against a 24-day promise, so 6.8% are late; when the promise shrank in March 2018, 19.0% were late.",
+        "Rio de Janeiro has a transport problem: from the same São Paulo sellers with similar promises, 14.1% of Rio orders were late against 5.3% for Minas Gerais.",
+        "74.5% of late orders were reviewed before they arrived. Counting only reviews written after delivery and comparing equal delivery times, late orders still get more 1–2 star reviews (23.1% vs 10.7% at 15–21 days), but the effect is much smaller than the raw gap."
+      ],
+      "results": [
+        "97,905 fulfilled orders, R$13.45M revenue and R$137.37 average order value in the analysis window, matched in pandas, SQL and Excel"
+      ],
+      "limitations": [
+        "'Late' is measured against Olist's estimated date; how that date is set is not in the data.",
+        "The Rio comparison controls for seller state and promise, not product size or carrier.",
+        "The Power BI dashboard is not built yet; the repository has a build guide."
+      ],
       "github": "https://github.com/Maheshk3010/Sales-Performance-Intelligence",
       "evidence": {
-        "screenshots": [],
-        "sqlSample": "",
-        "validationNotes": ""
+        "screenshots": [
+          {
+            "src": "/projects/sales-performance-intelligence/monthly_revenue_late_rate.webp",
+            "alt": "Monthly revenue bars with late-rate line",
+            "caption": "Monthly revenue and late rate"
+          },
+          {
+            "src": "/projects/sales-performance-intelligence/promise_vs_actual.webp",
+            "alt": "Promised vs actual delivery days by month",
+            "caption": "Promise vs actual delivery time"
+          },
+          {
+            "src": "/projects/sales-performance-intelligence/late_rate_by_state.webp",
+            "alt": "Late rate by customer state",
+            "caption": "Late rate by state"
+          },
+          {
+            "src": "/projects/sales-performance-intelligence/review_vs_late.webp",
+            "alt": "Low-review share for late vs on-time orders by delivery time",
+            "caption": "Reviews vs late delivery, like with like"
+          }
+        ],
+        "sqlSample": "-- Low-review share (1-2 stars) for late vs on-time orders, within the same delivery-time band.\n-- review_timing separates reviews written after the order arrived from reviews written\n-- while the customer was still waiting (74% of late orders' reviews).\nWITH d AS (\n    SELECT is_late,\n           review_score,\n           CASE WHEN review_before_delivery = 1 THEN 'before_delivery' ELSE 'after_delivery' END AS review_timing,\n           CASE WHEN delivery_days <= 7  THEN '0-7'\n                WHEN delivery_days <= 14 THEN '8-14'\n                WHEN delivery_days <= 21 THEN '15-21'\n                WHEN delivery_days <= 30 THEN '22-30'\n                ELSE '31+' END AS delivery_band\n    FROM fact_orders\n    WHERE in_window = 1 AND delivery_measured = 1 AND review_score IS NOT NULL\n)\nSELECT delivery_band,\n       is_late,\n       COUNT(*)                                                              AS orders,\n       ROUND(AVG(CASE WHEN review_score <= 2 THEN 1.0 ELSE 0 END), 4)        AS low_review_share,\n       SUM(review_timing = 'after_delivery')                                AS orders_after_delivery,\n       ROUND(AVG(CASE WHEN review_timing = 'after_delivery'\n                      THEN (review_score <= 2) * 1.0 END), 4)               AS low_review_share_after_delivery\nFROM d\nGROUP BY delivery_band, is_late\nORDER BY delivery_band, is_late;",
+        "validationNotes": "The star schema is rebuilt in SQLite and every KPI is recalculated in SQL and compared with pandas. The Excel workbook recalculates the main tables with formulas and its Checks sheet compares them with Python. Tests check that every README number matches the outputs."
       },
-      "pending": {
-        "dataset": "50,000+ sales records",
-        "kpiCount": "15+ KPIs",
-        "impact": "~70% lower manual reporting effort (from resume; no measurement shown)"
+      "pending": {},
+      "evidenceStatus": "verified-run"
+    },
+    {
+      "slug": "customer-churn-analysis",
+      "title": "Customer Churn Analysis",
+      "tier": "main",
+      "status": "completed",
+      "evidenceStatus": "verified-run",
+      "visible": true,
+      "category": "Customer analytics · Predictive analytics",
+      "summary": "Telco churn analysis that separates real churn drivers from contract and tenure mix, ranks current customers with a simple model checked on a holdout set, and turns the ranking into a retention-offer calculator in Excel.",
+      "problem": "Which reasons for leaving are real, can a model rank customers well enough to run a retention campaign, and how far down the list is an offer worth making?",
+      "objective": "Go beyond a feature-importance chart: compare like with like, choose a model by a fixed rule, test it once on unseen customers, and give the business a decision it can adjust.",
+      "dataset": "IBM Telco customer churn sample: 7,043 customers, 1,869 (26.5%) left in the last month; one snapshot (IBM sample, Apache 2.0)",
+      "datasetSource": "https://github.com/IBM/telco-customer-churn-on-icp4d",
+      "tools": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "SQL (SQLite)",
+        "Excel (live formulas)",
+        "Matplotlib"
+      ],
+      "implementation": [
+        "Cleaning: 11 blank TotalCharges all belong to customers with tenure 0, so set to 0 and kept; TotalCharges left out of the model because it is almost exactly tenure x price",
+        "Each churn gap measured inside the same contract and tenure band, averaged by group size, with a 500-sample bootstrap interval",
+        "Check of fiber vs DSL at the same monthly charge",
+        "Logistic regression vs gradient boosting with 5-fold CV on 80% of customers and a 20% holdout used once; collinear 'No internet service' columns merged",
+        "Out-of-fold scores for every customer, risk deciles for the 5,174 still with the company",
+        "SQL cross-check of four tables; Excel workbook with a scored customer list, a campaign calculator and a Checks sheet; 6 automated tests"
+      ],
+      "findings": [
+        "The electronic-check churn gap falls from 29.3 to 11.8 points once contract and tenure are the same; the partner gap disappears completely (-0.4 points, interval -2.5 to 1.5).",
+        "Fiber stays high (19.6 points) and it is not price: among month-to-month customers paying 70-80 a month, 20.0% of DSL customers left against 57.9% of fiber customers.",
+        "Month-to-month contracts account for 86.9% of the monthly revenue lost.",
+        "The top three risk deciles of current customers hold 77% of expected loss; 92% of them are month-to-month and their median tenure is 15 months."
+      ],
+      "results": [
+        "Holdout ROC AUC 0.840 (95% interval 0.816 to 0.860); boosting gave the same, so the explainable logistic model was kept",
+        "Top 10% of scores: 73.0% had left (2.75 times the average); calling the top 30% reaches 64% of leavers"
+      ],
+      "limitations": [
+        "One snapshot of a sample dataset for a fictional company: no dates, complaints or usage data.",
+        "The adjusted gaps control for contract and tenure only, so they are fairer comparisons, not proof of cause.",
+        "Scores overstate the risk of customers who stayed; the offer inputs in Excel are assumptions to be measured with a control group."
+      ],
+      "github": "https://github.com/Maheshk3010/Customer-Churn-Analysis",
+      "evidence": {
+        "screenshots": [
+          {
+            "src": "/projects/customer-churn-analysis/01_raw_vs_adjusted_gaps.webp",
+            "alt": "Raw and adjusted churn gaps with intervals",
+            "caption": "Raw churn gaps vs gaps within the same contract and tenure"
+          },
+          {
+            "src": "/projects/customer-churn-analysis/03_fiber_same_price.webp",
+            "alt": "Fiber vs DSL churn by monthly charge band",
+            "caption": "Fiber vs DSL at the same price"
+          },
+          {
+            "src": "/projects/customer-churn-analysis/04_holdout_capture.webp",
+            "alt": "Cumulative share of leavers reached by score",
+            "caption": "Holdout check of the ranking"
+          },
+          {
+            "src": "/projects/customer-churn-analysis/05_current_risk_deciles.webp",
+            "alt": "Expected monthly loss by risk decile",
+            "caption": "Current customers by risk decile"
+          }
+        ],
+        "sqlSample": "-- Customers still with the company, split into ten equal groups by model score (1 = highest risk)\nWITH ranked AS (\n    SELECT customerID, MonthlyCharges, churn_probability,\n           NTILE(10) OVER (ORDER BY churn_probability DESC, customerID) AS decile\n    FROM scored\n    WHERE churn = 0\n)\nSELECT decile, COUNT(*) AS customers, ROUND(AVG(churn_probability), 4) AS avg_probability,\n       ROUND(SUM(MonthlyCharges), 2) AS monthly_revenue\nFROM ranked\nGROUP BY decile\nORDER BY decile;",
+        "validationNotes": "Four SQL queries rebuild the contract, tenure, fiber-price and risk-decile tables and must match pandas. The Excel workbook (over 10,000 formulas) has a Checks sheet against Python. Tests include a leakage guard (holdout AUC must not be far above CV) and a check that every README number matches the outputs."
       },
-      "evidenceStatus": "pending-upload"
+      "pending": {}
+    },
+    {
+      "slug": "customer-retention-cohort",
+      "title": "Customer Retention & Cohort Intelligence",
+      "tier": "main",
+      "status": "completed",
+      "visible": true,
+      "category": "Customer analytics · Retention",
+      "summary": "Retention analysis of two years of real transactions from a UK online retailer: monthly acquisition cohorts, seasonal return patterns, a calendar-controlled loyalty test and RFM segmentation.",
+      "problem": "How do customers behave after their first purchase, how often do they return, and which customer groups create long-term value?",
+      "objective": "Move from raw transaction-level data to customer-level intelligence on acquisition, retention, repeat purchase behaviour and value.",
+      "dataset": "UCI Online Retail II: 1,067,371 invoice lines, Dec 2009 – Dec 2011, amounts in GBP (UCI, CC BY 4.0)",
+      "datasetSource": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+      "tools": [
+        "Python",
+        "Pandas",
+        "SQL (SQLite)",
+        "Excel (live formulas)",
+        "Matplotlib"
+      ],
+      "implementation": [
+        "Cleaning with a rule table: duplicates, missing customer IDs, non-merchandise codes, bad prices, cancellations",
+        "Monthly acquisition cohorts and retention by month since first purchase",
+        "Calendar-controlled comparison of Q4 vs other cohorts over the same months",
+        "RFM scoring with tie-safe ranks and segment revenue",
+        "Cohort matrix, monthly activity and every customer's RFM rebuilt in SQL; Excel with formulas and a Checks sheet; automated tests"
+      ],
+      "findings": [
+        "About 1 in 5 new customers comes back the next month (20.7%); retention is 18.4% after six months.",
+        "Customers return in September–November, when the mostly wholesale customers stock up for Christmas.",
+        "Q4 customers only look less loyal because their early months fall in the quiet Jan–Mar period; measured over the same months there is no difference (21.6% vs 23.4%, p = 0.40).",
+        "Champions are 12.6% of customers and bring 50.8% of net revenue; 645 valuable customers who used to buy regularly are drifting away, with £1.29 million of past spend."
+      ],
+      "results": [
+        "63.8% of year-1 customers bought again in year 2; new customers in the peak season fell 36% year on year while returning customers rose",
+        "SQL rebuild of the cohort matrix and RFM scores matches pandas exactly"
+      ],
+      "limitations": [
+        "Customers without an ID (22% of lines) are excluded; many customers are wholesalers.",
+        "Two years of data, so each seasonal pattern is seen at most twice.",
+        "The Power BI dashboard is not built yet; the repository has a build guide."
+      ],
+      "github": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence",
+      "evidence": {
+        "screenshots": [
+          {
+            "src": "/projects/customer-retention-cohort/cohort_heatmap.webp",
+            "alt": "Cohort retention heatmap",
+            "caption": "Monthly cohort retention"
+          },
+          {
+            "src": "/projects/customer-retention-cohort/retention_curve.webp",
+            "alt": "Average retention by month since first purchase",
+            "caption": "Retention curve"
+          },
+          {
+            "src": "/projects/customer-retention-cohort/monthly_active_customers.webp",
+            "alt": "Active customers per month, new and returning",
+            "caption": "Active customers per month"
+          },
+          {
+            "src": "/projects/customer-retention-cohort/rfm_segments.webp",
+            "alt": "Share of customers and revenue by RFM segment",
+            "caption": "RFM segments: customers vs revenue"
+          }
+        ],
+        "sqlSample": "-- Cohort retention in long format: cohort, month index, active customers, retention %\nWITH sizes AS (\n    SELECT cohort, COUNT(*) AS cohort_size\n    FROM customer_months\n    WHERE month_index = 0\n    GROUP BY cohort\n)\nSELECT cm.cohort,\n       cm.month_index,\n       COUNT(DISTINCT cm.customer_id)                               AS active_customers,\n       s.cohort_size,\n       ROUND(1.0 * COUNT(DISTINCT cm.customer_id) / s.cohort_size, 4) AS retention_pct\nFROM customer_months cm\nJOIN sizes s USING (cohort)\nGROUP BY cm.cohort, cm.month_index\nORDER BY cm.cohort, cm.month_index;",
+        "validationNotes": "The cohort matrix, year-on-year retention, monthly activity and every customer's R/F/M values and scores are rebuilt in SQL and must match pandas exactly. The Excel workbook recalculates retention and segments with formulas and its Checks sheet compares them with Python."
+      },
+      "pending": {},
+      "evidenceStatus": "verified-run"
+    },
+    {
+      "slug": "mis-reporting-automation",
+      "title": "MIS Reporting Automation & Operations Performance",
+      "tier": "main",
+      "status": "completed",
+      "visible": true,
+      "category": "MIS reporting · Operations analytics",
+      "summary": "Monthly MIS for a fictional 5-branch fulfilment business: three raw exports cleaned and validated, operations reconciled against billing, and daily, weekly and monthly reports with target-vs-actual and SLA tracking.",
+      "problem": "How can daily, weekly and monthly operational reporting become repeatable, validated and ready for management review?",
+      "objective": "Turn three exports that don't agree (operations, finance, targets) into a repeatable MIS that can be trusted, with every bad record listed and every KPI checked in pandas, SQL and Excel.",
+      "dataset": "Synthetic: 11,588 order rows, 11,058 invoices and 15 branch targets for one quarter (Jul–Sep 2026) (made by the project's own generator for a fictional company)",
+      "datasetSource": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/src/generate_data.py",
+      "tools": [
+        "Python",
+        "Pandas",
+        "SQL (SQLite)",
+        "Excel (COUNTIFS / SUMIFS)",
+        "Matplotlib"
+      ],
+      "implementation": [
+        "Cleaning and validation: 60 duplicate rows removed, 461 branch names and 230 statuses fixed, 70 rows excluded with a reason and an owner",
+        "Operations vs billing reconciliation: matched, amount mismatches, orders not invoiced, invoices with no order",
+        "Monthly, weekly and daily MIS with target-vs-actual, SLA and TAT tracking and a revenue bridge",
+        "KPIs calculated in pandas, rebuilt in SQL, and recalculated by Excel formulas with a Checks sheet; 10 automated tests"
+      ],
+      "findings": [
+        "On-time delivery fell from 88.0% in August to 80.2% in September as orders rose 11.3% and average TAT went from 44.4 to 47.3 hours.",
+        "Mumbai (74.1%) and Nagpur (70.5%) missed the SLA every month; Pune, Nashik and Aurangabad met it every month.",
+        "Orders reached 87–107% of target but net revenue only 65–90%; the revenue bridge splits the September gap into in-transit orders, returns, lower order value and cancellations.",
+        "₹1.30 lakh of shipped orders (40 orders) was never invoiced."
+      ],
+      "results": [
+        "10,966 orders matched to invoices; 72 amount mismatches found, including 17 that validation had already flagged as bad order values",
+        "pandas, SQL and Excel agree; 10 automated tests pass"
+      ],
+      "limitations": [
+        "Synthetic data, one quarter only: the findings show the method, not a real business.",
+        "The SLA covers delivery time only.",
+        "The Power BI dashboard is not built yet; the data model and DAX measures are in the repository's guide."
+      ],
+      "github": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance",
+      "evidence": {
+        "screenshots": [
+          {
+            "src": "/projects/mis-reporting-automation/on_time_vs_target.webp",
+            "alt": "On-time delivery by branch against target",
+            "caption": "On-time delivery vs target by branch"
+          },
+          {
+            "src": "/projects/mis-reporting-automation/weekly_on_time_trend.webp",
+            "alt": "Weekly on-time delivery trend",
+            "caption": "Weekly on-time trend"
+          },
+          {
+            "src": "/projects/mis-reporting-automation/data_quality.webp",
+            "alt": "Rows fixed and excluded by validation rule",
+            "caption": "Data quality: what cleaning fixed and excluded"
+          }
+        ],
+        "sqlSample": "-- Independent reconciliation: billable orders in ops vs finance invoices.\n-- Note: run against ALL de-duplicated orders (table ops_all), not only valid ones,\n-- because finance must match everything operations recorded.\nWITH ops_b AS (\n    SELECT order_id, order_value_inr FROM ops_all\n    WHERE status IN ('Delivered','Returned','In Transit')\n),\njoined AS (\n    SELECT o.order_id, o.order_value_inr, b.invoice_amount_inr, 'ops' AS side\n    FROM ops_b o LEFT JOIN billing b ON b.order_id = o.order_id\n    UNION ALL\n    SELECT b.order_id, NULL, b.invoice_amount_inr, 'billing_only'\n    FROM billing b WHERE b.order_id NOT IN (SELECT order_id FROM ops_b)\n)\nSELECT CASE\n         WHEN side = 'billing_only'                              THEN 'Invoice without order'\n         WHEN invoice_amount_inr IS NULL                         THEN 'Missing in billing'\n         WHEN ABS(order_value_inr - invoice_amount_inr) > 1.00   THEN 'Amount mismatch'\n         ELSE 'Matched'\n       END AS recon_status,\n       COUNT(*) AS records\nFROM joined\nGROUP BY recon_status\nORDER BY recon_status;",
+        "validationNotes": "The same KPIs are calculated in pandas, rebuilt in SQL (the run fails if they differ) and recalculated with Excel formulas, whose Checks sheet compares them. The reconciliation found more billing errors than were injected, and the extra ones were the same rows validation had caught."
+      },
+      "pending": {},
+      "evidenceStatus": "verified-run"
     },
     {
       "slug": "sql-data-warehouse-etl",
       "title": "SQL Data Warehouse & ETL Pipeline",
       "tier": "main",
       "status": "completed",
-      "visible": true,
+      "visible": false,
       "category": "Data engineering · Reporting",
       "summary": "Multi-source ETL pipeline that consolidates operational data into a validated SQL data warehouse for Power BI reporting.",
       "problem": "How can fragmented operational data be centralised for consistent reporting and analysis?",
       "objective": "Build a repeatable workflow that moves data from several operational sources through staging, cleaning, validation and reconciliation into a reporting-ready warehouse.",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["SQL", "MySQL", "Python", "Pandas", "Power BI"],
+      "tools": [
+        "SQL",
+        "MySQL",
+        "Python",
+        "Pandas",
+        "Power BI"
+      ],
       "implementation": [
         "Extract from multiple operational sources into a staging layer",
         "Clean and transform with Python/Pandas",
@@ -68,74 +392,9 @@
       },
       "pending": {
         "dataset": "Four operational sources; 12 normalised tables",
-        "impact": "~60% lower manual data-preparation effort (from resume; no measurement shown)"
+        "impact": "~60% lower manual data-preparation effort (from resume; no measurement shown)",
+        "hiddenReason": "Merged into Sales & Delivery Performance Intelligence (the star-schema warehouse is part of that project)."
       },
-      "evidenceStatus": "pending-upload"
-    },
-    {
-      "slug": "mis-reporting-automation",
-      "title": "MIS Reporting Automation & Operations Performance",
-      "tier": "main",
-      "status": "completed",
-      "visible": true,
-      "category": "MIS reporting · Operations analytics",
-      "summary": "Recurring operational MIS: cleaned and validated data, reconciliation, KPI calculation, target-vs-actual and SLA/TAT tracking, with daily, weekly and monthly reports and a Power BI management dashboard.",
-      "problem": "How can daily, weekly and monthly operational reporting become repeatable, validated and ready for management review?",
-      "objective": "Convert raw operational data into reliable, recurring management information.",
-      "dataset": "",
-      "datasetSource": "",
-      "tools": ["Advanced Excel", "Power Query", "SQL", "Power BI", "Python"],
-      "implementation": [
-        "Collect operational data and prepare it in Excel / Power Query",
-        "Clean and standardise fields; validate for accuracy",
-        "Reconcile records across datasets",
-        "SQL transformation into reporting-ready structures",
-        "KPI engine with target-vs-actual comparison and SLA/TAT monitoring",
-        "Daily, weekly and monthly MIS outputs and a Power BI management dashboard"
-      ],
-      "findings": [],
-      "results": [],
-      "limitations": [],
-      "github": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance",
-      "evidence": {
-        "screenshots": [],
-        "sqlSample": "",
-        "validationNotes": ""
-      },
-      "pending": {},
-      "evidenceStatus": "pending-upload"
-    },
-    {
-      "slug": "customer-retention-cohort",
-      "title": "Customer Retention & Cohort Intelligence",
-      "tier": "main",
-      "status": "completed",
-      "visible": true,
-      "category": "Customer analytics · Retention",
-      "summary": "Customer analytics from raw transactions: first and repeat purchases, monthly cohorts, retention, RFM segmentation and customer value, reported in Power BI.",
-      "problem": "How do customers behave after their first purchase, how often do they return, and which customer groups create long-term value?",
-      "objective": "Move from raw transaction-level data to customer-level intelligence on acquisition, retention, repeat purchase behaviour and value.",
-      "dataset": "",
-      "datasetSource": "",
-      "tools": ["SQL", "Python", "Pandas", "Power BI", "Advanced Excel"],
-      "implementation": [
-        "Data profiling, cleaning and validation of transaction data",
-        "Customer identification and first-purchase analysis",
-        "Repeat-purchase analysis",
-        "Cohort creation and retention analysis",
-        "RFM segmentation and customer value analysis",
-        "Power BI model for cohort visualisation and management reporting"
-      ],
-      "findings": [],
-      "results": [],
-      "limitations": [],
-      "github": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence",
-      "evidence": {
-        "screenshots": [],
-        "sqlSample": "",
-        "validationNotes": ""
-      },
-      "pending": {},
       "evidenceStatus": "pending-upload"
     },
     {
@@ -143,7 +402,7 @@
       "title": "Supply Chain & Inventory Analytics Control Tower",
       "tier": "main",
       "status": "planned",
-      "visible": true,
+      "visible": false,
       "category": "Supply chain · Inventory analytics",
       "summary": "Planned project. Scope will be published when work starts.",
       "problem": "",
@@ -162,7 +421,8 @@
         "validationNotes": ""
       },
       "pending": {
-        "note": "Change status to in-progress and add the scope, tools and repository once work has started."
+        "note": "Change status to in-progress and add the scope, tools and repository once work has started.",
+        "hiddenReason": "Dropped from the plan."
       },
       "evidenceStatus": "pending-upload"
     },
@@ -171,14 +431,18 @@
       "title": "Customer Churn Prediction",
       "tier": "supporting",
       "status": "completed",
-      "visible": true,
+      "visible": false,
       "category": "Predictive analytics",
       "summary": "Churn analytics and classification modelling: EDA, feature engineering, model comparison and churn-risk analysis.",
       "problem": "Which customer behaviours are associated with churn?",
       "objective": "Turn customer-level data into a structured churn analysis workflow and evaluate churn-risk models.",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["Python", "Pandas", "Scikit-learn"],
+      "tools": [
+        "Python",
+        "Pandas",
+        "Scikit-learn"
+      ],
       "implementation": [
         "Data profiling and cleaning",
         "Exploratory data analysis of churn patterns",
@@ -197,7 +461,8 @@
       },
       "pending": {
         "dataset": "7,000+ customer records",
-        "metrics": "Accuracy / Precision / Recall / F1 / ROC-AUC values not recorded — add real scores from the notebook"
+        "metrics": "Accuracy / Precision / Recall / F1 / ROC-AUC values not recorded — add real scores from the notebook",
+        "hiddenReason": "Replaced by Customer Churn Analysis."
       },
       "evidenceStatus": "pending-upload"
     },
@@ -213,7 +478,10 @@
       "objective": "",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["Python", "Pandas"],
+      "tools": [
+        "Python",
+        "Pandas"
+      ],
       "implementation": [],
       "findings": [],
       "results": [],
@@ -241,7 +509,14 @@
       "objective": "Compare clustering models, build cluster-based recommenders and deploy a Streamlit app.",
       "dataset": "Amazon Electronics ratings: 7,824,482 ratings from 4.2M users on 476K products (99.9996% sparse); filtered to 42,941 ratings from 1,532 active users on 2,263 products.",
       "datasetSource": "",
-      "tools": ["Python", "Pandas", "NumPy", "Scikit-learn", "SciPy", "Streamlit"],
+      "tools": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "SciPy",
+        "Streamlit"
+      ],
       "implementation": [
         "Filtered to users with ≥ 50 ratings and products with ≥ 10 ratings",
         "User–product matrix, L2 normalisation and 10-component TruncatedSVD",
@@ -333,7 +608,10 @@
       "objective": "",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["Python", "Pandas"],
+      "tools": [
+        "Python",
+        "Pandas"
+      ],
       "implementation": [],
       "findings": [],
       "results": [],
