@@ -45,7 +45,33 @@ export function Projects() {
                   <StatusBadge status={p.status} />
                 </div>
                 <p className="mt-1 label-mono text-muted-foreground">{p.category}</p>
-                <p className="mt-3 flex-1 leading-7 text-foreground/90">{p.summary}</p>
+                <p className="mt-3 leading-7 text-foreground/90">{p.summary}</p>
+                {p.findings.length > 0 && (
+                  <div className="mt-4">
+                    <p className="label-mono text-primary">Key findings</p>
+                    <ul className="mt-2 grid gap-1.5 text-sm leading-6">
+                      {p.findings.map((f) => (
+                        <li key={f} className="flex gap-3">
+                          <span className="mt-2.5 h-1 w-1 shrink-0 bg-primary" aria-hidden="true" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {p.limitations.length > 0 && (
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer font-semibold text-muted-foreground hover:text-foreground">
+                      Limitations ({p.limitations.length})
+                    </summary>
+                    <ul className="mt-2 grid gap-1.5 leading-6 text-muted-foreground">
+                      {p.limitations.map((l) => (
+                        <li key={l}>– {l}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                <div className="flex-1" />
                 <div className="mt-4 flex flex-wrap gap-2">
                   {p.tools.map((t) => (
                     <span key={t} className="tag">

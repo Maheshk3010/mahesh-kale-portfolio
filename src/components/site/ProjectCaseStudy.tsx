@@ -152,9 +152,9 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
               <p>
                 {project.status === "planned"
                   ? "Work has not started yet."
-                  : project.github
-                    ? "Screenshots and samples are not published on this page yet. See the GitHub repository for the current work."
-                    : "Screenshots and samples are not published yet."}
+                  : project.evidenceStatus === "pending-upload"
+                    ? "Project files, screenshots and results are being prepared for publication on GitHub."
+                    : "Screenshots are not published on this page yet. The notebooks and code are on GitHub."}
               </p>
             </div>
           )}

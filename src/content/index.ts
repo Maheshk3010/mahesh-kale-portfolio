@@ -10,12 +10,15 @@ import certificationsJson from "./certifications.json";
 import projectsJson from "./projects.json";
 
 export type ProjectStatus = "completed" | "in-progress" | "planned";
+/** What has been checked: re-run end to end, checked from saved notebook outputs, or files not yet published. */
+export type EvidenceStatus = "verified-run" | "verified-notebook" | "pending-upload";
 
 export interface Project {
   slug: string;
   title: string;
   tier: "main" | "supporting";
   status: ProjectStatus;
+  evidenceStatus: EvidenceStatus;
   visible: boolean;
   category: string;
   summary: string;

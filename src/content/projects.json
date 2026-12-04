@@ -1,5 +1,5 @@
 {
-  "_note": "status: completed | in-progress | planned. Leave fields empty when there is no evidence; empty fields are not rendered. 'pending' holds claims removed from the public site until you confirm them. Set visible=false to hide a project.",
+  "_note": "status = project implementation (owner-confirmed). evidenceStatus = what has been checked: 'verified-run' (re-run end to end), 'verified-notebook' (checked from saved notebook outputs), 'pending-upload' (project files not yet on GitHub; content taken from the owner's README). Never publish numbers without evidence; 'pending' holds unconfirmed claims.",
   "projects": [
     {
       "slug": "sales-performance-intelligence",
@@ -8,27 +8,34 @@
       "status": "completed",
       "visible": true,
       "category": "Sales analytics · Business intelligence",
-      "summary": "Interactive Power BI dashboard for recurring sales-performance review.",
+      "summary": "End-to-end sales analytics workflow that turns raw transactional data into KPI reporting and an interactive Power BI dashboard.",
       "problem": "How can sales stakeholders monitor performance from one recurring reporting view?",
-      "objective": "Build one interactive reporting view to monitor core sales KPIs.",
+      "objective": "Build a decision-ready sales reporting system rather than one-off charts: profile, clean and validate the data, analyse it in SQL, define KPIs and model them in Power BI.",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["Power BI", "Power Query", "DAX", "SQL", "Advanced Excel"],
+      "tools": ["SQL", "Power BI", "DAX", "Power Query", "Advanced Excel", "Python", "Pandas"],
       "implementation": [
-        "Prepared and transformed the sales data with Power Query",
-        "Created DAX measures for Revenue, Profit, Profit Margin, AOV and YoY sales growth",
-        "Built KPI cards, filters, slicers, drill-through pages and trend views"
+        "Data profiling, cleaning and validation of raw sales data (Python/Pandas, Power Query)",
+        "SQL analysis and transformation into reporting-ready tables",
+        "KPI development with DAX measures for Revenue, Profit, Profit Margin, AOV and YoY growth",
+        "Power BI data model and interactive dashboard with KPI cards, slicers, drill-through and trend views",
+        "Advanced Excel for supporting analysis and validation"
       ],
       "findings": [],
       "results": [],
       "limitations": [],
       "github": "https://github.com/Maheshk3010/Sales-Performance-Intelligence",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "dataset": "50,000+ sales records",
         "kpiCount": "15+ KPIs",
         "impact": "~70% lower manual reporting effort (from resume; no measurement shown)"
-      }
+      },
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "sql-data-warehouse-etl",
@@ -37,69 +44,99 @@
       "status": "completed",
       "visible": true,
       "category": "Data engineering · Reporting",
-      "summary": "SQL and Python ETL workflow that centralises operational data into a normalised warehouse for reporting.",
+      "summary": "Multi-source ETL pipeline that consolidates operational data into a validated SQL data warehouse for Power BI reporting.",
       "problem": "How can fragmented operational data be centralised for consistent reporting and analysis?",
-      "objective": "Centralise the sources into one validated, normalised reporting layer.",
+      "objective": "Build a repeatable workflow that moves data from several operational sources through staging, cleaning, validation and reconciliation into a reporting-ready warehouse.",
       "dataset": "",
       "datasetSource": "",
       "tools": ["SQL", "MySQL", "Python", "Pandas", "Power BI"],
       "implementation": [
-        "Designed an ETL workflow to extract, cleanse and transform the source data with Python and Pandas",
-        "Loaded the data into normalised MySQL tables",
-        "Added validation and reconciliation checks before reporting",
-        "Connected the reporting layer to Power BI"
+        "Extract from multiple operational sources into a staging layer",
+        "Clean and transform with Python/Pandas",
+        "Validation and reconciliation checks before loading",
+        "Load into a structured MySQL data warehouse",
+        "SQL analytics on the warehouse, connected to Power BI for business reporting"
       ],
       "findings": [],
       "results": [],
       "limitations": [],
       "github": "https://github.com/Maheshk3010/SQL-Data-Warehouse-ETL-Pipeline",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "dataset": "Four operational sources; 12 normalised tables",
         "impact": "~60% lower manual data-preparation effort (from resume; no measurement shown)"
-      }
+      },
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "mis-reporting-automation",
       "title": "MIS Reporting Automation & Operations Performance",
       "tier": "main",
-      "status": "in-progress",
+      "status": "completed",
       "visible": true,
       "category": "MIS reporting · Operations analytics",
-      "summary": "Recurring daily, weekly and monthly MIS reporting with validation and target-vs-actual tracking.",
+      "summary": "Recurring operational MIS: cleaned and validated data, reconciliation, KPI calculation, target-vs-actual and SLA/TAT tracking, with daily, weekly and monthly reports and a Power BI management dashboard.",
       "problem": "How can daily, weekly and monthly operational reporting become repeatable, validated and ready for management review?",
-      "objective": "Planned scope: daily, weekly and monthly MIS; target vs actual; SLA/TAT; exception tracking; reconciliation checks.",
+      "objective": "Convert raw operational data into reliable, recurring management information.",
       "dataset": "",
       "datasetSource": "",
       "tools": ["Advanced Excel", "Power Query", "SQL", "Power BI", "Python"],
-      "implementation": [],
+      "implementation": [
+        "Collect operational data and prepare it in Excel / Power Query",
+        "Clean and standardise fields; validate for accuracy",
+        "Reconcile records across datasets",
+        "SQL transformation into reporting-ready structures",
+        "KPI engine with target-vs-actual comparison and SLA/TAT monitoring",
+        "Daily, weekly and monthly MIS outputs and a Power BI management dashboard"
+      ],
       "findings": [],
       "results": [],
       "limitations": [],
       "github": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
-      "pending": {}
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
+      "pending": {},
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "customer-retention-cohort",
       "title": "Customer Retention & Cohort Intelligence",
       "tier": "main",
-      "status": "in-progress",
+      "status": "completed",
       "visible": true,
       "category": "Customer analytics · Retention",
-      "summary": "Cohort, repeat-purchase and RFM analysis of customer transactions.",
-      "problem": "How do customer cohorts retain, repeat and contribute revenue over time?",
-      "objective": "Planned scope: monthly cohorts, retention %, repeat-customer behaviour, RFM segmentation and a Power BI view.",
+      "summary": "Customer analytics from raw transactions: first and repeat purchases, monthly cohorts, retention, RFM segmentation and customer value, reported in Power BI.",
+      "problem": "How do customers behave after their first purchase, how often do they return, and which customer groups create long-term value?",
+      "objective": "Move from raw transaction-level data to customer-level intelligence on acquisition, retention, repeat purchase behaviour and value.",
       "dataset": "",
       "datasetSource": "",
-      "tools": ["SQL", "Python", "Power BI"],
-      "implementation": [],
+      "tools": ["SQL", "Python", "Pandas", "Power BI", "Advanced Excel"],
+      "implementation": [
+        "Data profiling, cleaning and validation of transaction data",
+        "Customer identification and first-purchase analysis",
+        "Repeat-purchase analysis",
+        "Cohort creation and retention analysis",
+        "RFM segmentation and customer value analysis",
+        "Power BI model for cohort visualisation and management reporting"
+      ],
       "findings": [],
       "results": [],
       "limitations": [],
       "github": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
-      "pending": {}
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
+      "pending": {},
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "supply-chain-inventory-control-tower",
@@ -119,10 +156,15 @@
       "results": [],
       "limitations": [],
       "github": "",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "note": "Change status to in-progress and add the scope, tools and repository once work has started."
-      }
+      },
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "customer-churn-prediction",
@@ -131,26 +173,33 @@
       "status": "completed",
       "visible": true,
       "category": "Predictive analytics",
-      "summary": "Cleaning, EDA, feature engineering and a comparison of four classification models for customer churn.",
-      "problem": "Which customer records show patterns associated with churn?",
-      "objective": "",
+      "summary": "Churn analytics and classification modelling: EDA, feature engineering, model comparison and churn-risk analysis.",
+      "problem": "Which customer behaviours are associated with churn?",
+      "objective": "Turn customer-level data into a structured churn analysis workflow and evaluate churn-risk models.",
       "dataset": "",
       "datasetSource": "",
       "tools": ["Python", "Pandas", "Scikit-learn"],
       "implementation": [
-        "Cleaned and explored the customer data",
-        "Engineered model features",
-        "Compared Logistic Regression, Decision Tree, Random Forest and XGBoost"
+        "Data profiling and cleaning",
+        "Exploratory data analysis of churn patterns",
+        "Feature engineering and preparation; train/test split",
+        "Compared Logistic Regression, Decision Tree, Random Forest and XGBoost",
+        "Model evaluation and churn-risk analysis"
       ],
       "findings": [],
       "results": [],
       "limitations": [],
       "github": "https://github.com/Maheshk3010/Customer-Churn-Prediction",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "dataset": "7,000+ customer records",
         "metrics": "Accuracy / Precision / Recall / F1 / ROC-AUC values not recorded — add real scores from the notebook"
-      }
+      },
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "ecommerce-sales-analysis",
@@ -170,10 +219,15 @@
       "results": [],
       "limitations": [],
       "github": "",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "note": "Hidden: no repository link in the source. Add the GitHub URL, confirm status and tools, then set visible=true."
-      }
+      },
+      "evidenceStatus": "pending-upload"
     },
     {
       "slug": "product-recommendation-system",
@@ -182,44 +236,90 @@
       "status": "completed",
       "visible": true,
       "category": "Machine learning",
-      "summary": "Python prototype that ranks product suggestions from user–item interaction similarity.",
-      "problem": "",
-      "objective": "",
-      "dataset": "",
+      "summary": "User-based recommendation engine on Amazon Electronics ratings, comparing clustering methods and recommenders against a popularity baseline.",
+      "problem": "How can relevant products be suggested to users from very sparse rating data?",
+      "objective": "Compare clustering models, build cluster-based recommenders and deploy a Streamlit app.",
+      "dataset": "Amazon Electronics ratings: 7,824,482 ratings from 4.2M users on 476K products (99.9996% sparse); filtered to 42,941 ratings from 1,532 active users on 2,263 products.",
       "datasetSource": "",
-      "tools": ["Python", "Pandas", "NumPy", "Scikit-learn"],
-      "implementation": ["User–item matrix", "Similarity computation", "Top-N ranking"],
-      "findings": [],
+      "tools": ["Python", "Pandas", "NumPy", "Scikit-learn", "SciPy", "Streamlit"],
+      "implementation": [
+        "Filtered to users with ≥ 50 ratings and products with ≥ 10 ratings",
+        "User–product matrix, L2 normalisation and 10-component TruncatedSVD",
+        "Compared K-Means, hierarchical (Ward) and DBSCAN clustering",
+        "Three recommenders: cluster popularity, cosine-similarity collaborative filtering within the user's cluster, and SVD reconstruction",
+        "Streamlit app serving cluster-based collaborative-filtering recommendations"
+      ],
+      "findings": [
+        "Hierarchical clustering gave the best silhouette (0.144) vs K-Means (0.008); DBSCAN found a single cluster",
+        "On held-out ratings, the simple mean-rating baseline (RMSE 0.97) beat the SVD model (RMSE 3.43)"
+      ],
       "results": [],
-      "limitations": [],
+      "limitations": [
+        "Silhouette scores were computed in different feature spaces (10-dim SVD vs full matrix), so they are not directly comparable",
+        "The collaborative-filtering recommender was not evaluated quantitatively",
+        "Unrated items were filled with 0, which pulls SVD predictions down",
+        "The app reads the dataset from a local Windows path, so it does not run from the repository as-is"
+      ],
       "github": "https://github.com/Maheshk3010/Product_Recommendation_System",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
-      "pending": {}
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
+      "pending": {
+        "context": "Objective doc 'P674' (13 May – 10 Jun 2026): confirm it was an ExcelR capstone"
+      },
+      "evidenceStatus": "verified-notebook"
     },
     {
       "slug": "apple-stock-lstm",
-      "title": "Apple Stock Price Prediction — LSTM",
+      "title": "Apple Stock Price Forecasting — LSTM vs Baselines",
       "tier": "supporting",
       "status": "completed",
       "visible": true,
       "category": "Machine learning · Time series",
-      "summary": "LSTM time-series forecasting workflow with a Streamlit interface.",
-      "problem": "",
-      "objective": "",
-      "dataset": "",
+      "summary": "Time-series forecasting of Apple's daily closing price, comparing regression, ARIMA/SARIMA, RNN and LSTM models against a naive baseline.",
+      "problem": "Can deep-learning models forecast Apple's closing price better than simple statistical baselines?",
+      "objective": "Explore the price series, test stationarity, and compare forecasting models on a time-ordered 80/20 split.",
+      "dataset": "Apple (AAPL) daily OHLCV prices, 2,011 trading days (Jan 2012 – Dec 2019).",
       "datasetSource": "",
-      "tools": ["Python", "TensorFlow", "Keras", "Pandas", "Streamlit"],
-      "implementation": [
-        "Collection, cleaning and normalisation",
-        "LSTM training and evaluation",
-        "Streamlit interface"
+      "tools": [
+        "Python",
+        "Pandas",
+        "Statsmodels",
+        "Scikit-learn",
+        "TensorFlow / Keras",
+        "Streamlit"
       ],
-      "findings": [],
+      "implementation": [
+        "EDA: 7/30/90-day moving averages, daily returns, 30-day rolling volatility, correlation, yearly distribution, seasonal decomposition",
+        "ADF test: the price series is non-stationary (p = 0.996); its first difference is stationary",
+        "Models: Linear and Ridge regression, ARIMA(5,1,0), SARIMA, SimpleRNN and LSTM (MinMax-scaled 30-day windows)",
+        "Streamlit app that loads the saved LSTM and produces recursive multi-day forecasts"
+      ],
+      "findings": [
+        "Next-day horizon: LSTM RMSE 7.18 vs a naive 'tomorrow = today' forecast RMSE 3.47, so the LSTM did not beat the naive baseline",
+        "30-day horizon: Linear and Ridge regression (RMSE ≈ 23.4, R² ≈ 0.41) performed about the same as the naive baseline (RMSE 23.5)",
+        "The strong ARIMA score in the notebook came from comparing a 30-day forecast with the next day's price; aligned correctly, its 30-day R² is 0.07"
+      ],
       "results": [],
-      "limitations": [],
+      "limitations": [
+        "Models were evaluated at different horizons (1-day vs 30-day), so the notebook's ranking is not like-for-like",
+        "The deployed model (2-layer LSTM, 60-day window) differs from the notebook model; its training code is not in the repository",
+        "The Streamlit app fails to start with current pandas because of DD-MM-YYYY date parsing",
+        "Price-only features; no news, volume-based or macro inputs"
+      ],
       "github": "https://github.com/Maheshk3010/Apple_Stock_Prediction_LSTM",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
-      "pending": {}
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
+      "pending": {
+        "oldClaim": "'LSTM outperforms ARIMA' — not supported by the notebook; removed",
+        "context": "Confirm whether this was an ExcelR course project"
+      },
+      "evidenceStatus": "verified-run"
     },
     {
       "slug": "netflix-movies-analysis",
@@ -239,10 +339,15 @@
       "results": [],
       "limitations": [],
       "github": "",
-      "evidence": { "screenshots": [], "sqlSample": "", "validationNotes": "" },
+      "evidence": {
+        "screenshots": [],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
       "pending": {
         "note": "Hidden: no repository link in the source. Add the GitHub URL, confirm status and tools, then set visible=true."
-      }
+      },
+      "evidenceStatus": "pending-upload"
     }
   ]
 }

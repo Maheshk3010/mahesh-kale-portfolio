@@ -90,8 +90,8 @@ export function MisWorkflow() {
             </div>
           ) : (
             <p className="mt-4 leading-7 text-muted-foreground">
-              Report screenshots will appear here when this project is finished. No sample or
-              synthetic output is shown in the meantime.
+              Report screenshots will be added here once the project files are published. No sample
+              or synthetic output is shown in the meantime.
             </p>
           )}
           {misProject.github && (
@@ -101,7 +101,7 @@ export function MisWorkflow() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
             >
-              <Github className="h-4 w-4" /> Follow progress on GitHub
+              <Github className="h-4 w-4" /> View on GitHub
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}

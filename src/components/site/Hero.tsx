@@ -1,14 +1,21 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { contact, hasResume, mainProjects, profile, resume, statusLabel } from "@/content";
+import {
+  contact,
+  hasResume,
+  mainProjects,
+  profile,
+  resume,
+  statusLabel,
+  supportingProjects,
+} from "@/content";
 import { heroEnter } from "@/lib/motion";
 
 export function Hero() {
   const reduced = useReducedMotion();
   const d = (n: number) => (reduced ? 0 : n);
   const completed = mainProjects.filter((p) => p.status === "completed").length;
-  const inProgress = mainProjects.filter((p) => p.status === "in-progress").length;
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-border pt-16">
@@ -134,12 +141,12 @@ export function Hero() {
               </p>
             </div>
             <div className="bg-background p-4">
-              <p className="label-mono text-muted-foreground">Active work</p>
+              <p className="label-mono text-muted-foreground">Supporting projects</p>
               <p className="mt-2 text-sm">
                 <span className="font-display text-2xl font-bold text-foreground">
-                  {inProgress}
+                  {supportingProjects.length}
                 </span>{" "}
-                {statusLabel["in-progress"].toLowerCase()}
+                Python / ML
               </p>
             </div>
           </div>
