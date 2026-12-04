@@ -17,8 +17,8 @@
       "tools": [
         "Python",
         "Pandas",
-        "SQL (SQLite)",
-        "Excel (live formulas)",
+        "SQL",
+        "Advanced Excel",
         "Matplotlib"
       ],
       "implementation": [
@@ -90,9 +90,9 @@
       "tools": [
         "Python",
         "Pandas",
-        "SQL (SQLite)",
+        "SQL",
         "Star schema",
-        "Excel (live formulas)",
+        "Advanced Excel",
         "Matplotlib"
       ],
       "implementation": [
@@ -163,8 +163,8 @@
         "Python",
         "Pandas",
         "scikit-learn",
-        "SQL (SQLite)",
-        "Excel (live formulas)",
+        "SQL",
+        "Advanced Excel",
         "Matplotlib"
       ],
       "implementation": [
@@ -234,8 +234,8 @@
       "tools": [
         "Python",
         "Pandas",
-        "SQL (SQLite)",
-        "Excel (live formulas)",
+        "SQL",
+        "Advanced Excel",
         "Matplotlib"
       ],
       "implementation": [
@@ -305,8 +305,8 @@
       "tools": [
         "Python",
         "Pandas",
-        "SQL (SQLite)",
-        "Excel (COUNTIFS / SUMIFS)",
+        "SQL",
+        "Advanced Excel",
         "Matplotlib"
       ],
       "implementation": [
