@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { MapPin } from "lucide-react";
 import { profile, coreTools, specializations } from "@/mahi/portfolio";
-import profilePhoto from "@/assets/mahesh-kale-professional-profile.png.asset.json";
+import profilePhoto from "@/assets/mahesh-kale-professional-profile.webp.asset.json";
 import { inView, revealUp, stagger } from "@/lib/motion";
 
 const workFocus = specializations.filter((item) =>

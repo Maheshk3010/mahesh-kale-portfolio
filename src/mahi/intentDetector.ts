@@ -161,8 +161,6 @@ const INTENT_KEYWORDS: Record<Exclude<Intent, "unknown">, Keyword[]> = {
     { phrase: "approach", weight: 2 },
   ],
   general: [
-    { phrase: "why should i hire", weight: 5 },
-    { phrase: "why hire", weight: 4 },
     { phrase: "hire mahesh", weight: 4 },
     { phrase: "relocate", weight: 3 },
     { phrase: "relocation", weight: 3 },

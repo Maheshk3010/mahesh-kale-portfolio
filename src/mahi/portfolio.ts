@@ -1,5 +1,5 @@
 import { knowledgeBase } from "./knowledgeBase";
-import profilePhoto from "@/assets/mahesh-kale-professional-profile.png.asset.json";
+import profilePhoto from "@/assets/mahesh-kale-professional-profile.webp.asset.json";
 
 const siteUrl = "https://mahesh-kale-portfolio.lovable.app";
 

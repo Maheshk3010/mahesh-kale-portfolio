@@ -113,3 +113,11 @@
 - [x] Add the secondary Technical Archive with the supplied Kaggle and GitHub records.
 - [x] Restage credentials, methodology, transitions, and the final contact scene.
 - [x] Validate lower-half interactions, links, responsive layouts, accessibility, and visual quality at all four target viewports.
+
+## Final polish + HR-friendly section review
+
+- [x] Complete project content for 03/04/05; compact mobile Case Files with expandable details
+- [x] Move archive projects into projects.json; remove duplicate supporting list
+- [x] Compress profile photo; remove old photo, `nul`, "why hire" intent, empty portfolio link
+- [ ] Section-by-section HR-friendly review (clear headings, scannable content) and fixes
+- [x] QA at 4 viewports, build, lint

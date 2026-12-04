@@ -52,7 +52,9 @@ export interface SkillsData {
 export interface Project {
   title: string;
   number: string;
-  tier: "featured" | "supporting";
+  tier: "featured" | "supporting" | "archive";
+  archiveGroup?: string;
+  link?: string;
   category: string;
   description: string;
   problem: string;

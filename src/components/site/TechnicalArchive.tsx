@@ -3,68 +3,26 @@ import { ArrowUpRight, Github, NotebookTabs } from "lucide-react";
 import { Section } from "./Section";
 import { SectionTransition } from "./SectionTransition";
 import { inView, revealUp, stagger } from "@/lib/motion";
+import { projects } from "@/mahi/portfolio";
 
-const records = [
-  {
-    number: "01",
-    group: "Python / Exploratory analytics",
-    title: "E-Commerce Sales Analysis",
-    description:
-      "Exploratory analysis of e-commerce sales data covering products, categories, regions, customer segments and time-based sales patterns.",
-    tools: ["Python", "Pandas", "Matplotlib", "Kaggle"],
-    highlights: [
-      "Data quality checks",
-      "Missing-value and duplicate handling",
-      "Date conversion and time features",
-      "Category and regional analysis",
-      "Product and customer-segment analysis",
-      "Sales visualizations",
-    ],
-    href: "https://www.kaggle.com/code/maheshskale/e-commerce-sales-analysis",
-    action: "Open Kaggle",
-    icon: NotebookTabs,
-  },
-  {
-    number: "02",
-    group: "Python / EDA",
-    title: "Netflix Popular Movies Data Analysis",
-    description:
-      "Exploratory analysis of movie data to understand release patterns, genres, ratings and popularity.",
-    tools: ["Python", "Pandas", "Matplotlib", "Kaggle"],
-    highlights: [
-      "Data cleaning",
-      "Data quality checks",
-      "Feature extraction",
-      "Release-year and genre analysis",
-      "Ratings and popularity analysis",
-    ],
-    href: "https://www.kaggle.com/code/maheshskale/netflix-popular-movies-data-analysis",
-    action: "Open Kaggle",
-    icon: NotebookTabs,
-  },
-  {
-    number: "03",
-    group: "Predictive / Machine learning",
-    title: "Apple Stock Price Prediction — LSTM",
-    description: "LSTM forecasting workflow with an interactive Streamlit interface.",
-    tools: ["Python", "TensorFlow", "Keras", "Pandas", "Streamlit"],
-    highlights: ["Time-series forecasting", "LSTM model training", "Interactive interface"],
-    href: "https://github.com/Maheshk3010/Apple_Stock_Prediction_LSTM",
-    action: "Open GitHub",
-    icon: Github,
-  },
-  {
-    number: "04",
-    group: "ML / Recommendation",
-    title: "Product Recommendation System",
-    description: "Python recommendation prototype generating ranked product suggestions.",
-    tools: ["Python", "Pandas", "NumPy", "Scikit-learn"],
-    highlights: ["User-item matrix", "Similarity computation", "Top-N ranking"],
-    href: "https://github.com/Maheshk3010/Product_Recommendation_System",
-    action: "Open GitHub",
-    icon: Github,
-  },
-];
+const records = projects
+  .filter((project) => project.tier === "archive" || project.tier === "supporting")
+  .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === "archive" ? -1 : 1))
+  .map((project, index) => {
+    const href = project.github || project.link || "";
+    const isKaggle = href.includes("kaggle.com");
+    return {
+      number: String(index + 1).padStart(2, "0"),
+      group: project.archiveGroup ?? project.category,
+      title: project.title,
+      description: project.description,
+      tools: project.technologies,
+      highlights: project.features,
+      href,
+      action: isKaggle ? "Open Kaggle" : "Open GitHub",
+      icon: isKaggle ? NotebookTabs : Github,
+    };
+  });
 
 export function TechnicalArchive() {
   return (
@@ -90,7 +48,7 @@ export function TechnicalArchive() {
               <motion.article
                 key={record.title}
                 variants={revealUp}
-                className="archive-record grid gap-5 border-b border-border py-6 md:grid-cols-[64px_minmax(0,1.35fr)_minmax(220px,.65fr)] md:items-start md:gap-8"
+                className="archive-record grid gap-4 border-b border-border py-5 md:grid-cols-[64px_minmax(0,1.35fr)_minmax(220px,.65fr)] md:items-start md:gap-8"
               >
                 <span className="font-mono text-xs font-bold text-success">[{record.number}]</span>
                 <div className="min-w-0">
@@ -111,9 +69,9 @@ export function TechnicalArchive() {
                 </div>
                 <div className="border-l border-border pl-5">
                   <p className="font-mono text-[8px] uppercase tracking-[.14em] text-muted-foreground">
-                    Archive notes
+                    <span className="hidden md:inline">Archive notes</span>
                   </p>
-                  <ul className="mt-3 space-y-1.5 text-xs leading-5 text-muted-foreground">
+                  <ul className="mt-3 hidden space-y-1.5 text-xs leading-5 text-muted-foreground md:block">
                     {record.highlights.map((item) => (
                       <li key={item}>— {item}</li>
                     ))}

@@ -65,6 +65,11 @@ export function Certifications() {
                 <p className="mt-2 text-sm text-muted-foreground">
                   {cert.organization} · {cert.year}
                 </p>
+                {cert.credentialId && (
+                  <p className="mt-2 font-mono text-[9px] uppercase text-muted-foreground">
+                    Credential ID · {cert.credentialId}
+                  </p>
+                )}
                 {cert.verification && (
                   <a
                     href={cert.verification}
