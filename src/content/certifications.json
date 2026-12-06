@@ -2,14 +2,77 @@
   "_note": "kind must be one of: professional-certification, course-certificate, training-program, job-simulation. Entries with verified=false are not shown.",
   "certifications": [
     {
-      "name": "Microsoft Data Fundamentals",
-      "issuer": "Microsoft",
-      "kind": "professional-certification",
+      "name": "Data Science Programme: Certificate of Excellence (Distinction)",
+      "issuer": "ExcelR",
+      "kind": "training-program",
       "year": "2026",
       "verifyUrl": "",
-      "credentialId": "",
+      "credentialId": "21909/EXCELR/31032026",
       "verified": false,
-      "pendingNote": "Confirm the exact credential (e.g. Azure Data Fundamentals DP-900 exam vs a Microsoft Learn course) and add the verification URL."
+      "pendingNote": "Shown once, under Education (ExcelR Data Science Programme), to avoid a duplicate card."
+    },
+    {
+      "name": "PY0101EN: Python Basics for Data Science",
+      "issuer": "IBM (edX)",
+      "kind": "course-certificate",
+      "year": "2025",
+      "verifyUrl": "https://courses.edx.org/certificates/f774f08121a948db86474dd70c33408d",
+      "credentialId": "f774f08121a948db86474dd70c33408d",
+      "verified": true
+    },
+    {
+      "name": "ETL in Python and SQL",
+      "issuer": "LinkedIn Learning",
+      "kind": "course-certificate",
+      "year": "2024",
+      "verifyUrl": "",
+      "credentialId": "2fbecb588d796a9e88ff99709aea3003538519ac0b89e84bc7583a91e3790a32",
+      "verified": true
+    },
+    {
+      "name": "Introduction to Machine Learning",
+      "issuer": "Infosys Springboard",
+      "kind": "course-certificate",
+      "year": "2024",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": true
+    },
+    {
+      "name": "Getting Started with Enterprise Data Science",
+      "issuer": "IBM (Credly badge)",
+      "kind": "course-certificate",
+      "year": "2024",
+      "verifyUrl": "https://www.credly.com/go/cCcImqkG",
+      "credentialId": "",
+      "verified": true
+    },
+    {
+      "name": "Data Analysis with Python to Fuel AI Applications",
+      "issuer": "TechSaksham (Microsoft & SAP, by Edunet Foundation)",
+      "kind": "course-certificate",
+      "year": "",
+      "verifyUrl": "",
+      "credentialId": "TSPLMS23_15564",
+      "verified": true
+    },
+    {
+      "name": "Fundamentals of Artificial Intelligence and Machine Learning",
+      "issuer": "TechSaksham (Microsoft & SAP, by Edunet Foundation)",
+      "kind": "course-certificate",
+      "year": "",
+      "verifyUrl": "",
+      "credentialId": "TSPLMS23_15564",
+      "verified": true
+    },
+    {
+      "name": "Data Science and Machine Learning (two-week certificate programme)",
+      "issuer": "YBI Foundation",
+      "kind": "course-certificate",
+      "year": "2023",
+      "verifyUrl": "https://www.ybifoundation.org/certificate-validation",
+      "credentialId": "B5ZU35FP0SLG9",
+      "verified": true
     },
     {
       "name": "Oracle SQL Foundations",
@@ -19,17 +82,27 @@
       "verifyUrl": "",
       "credentialId": "",
       "verified": false,
-      "pendingNote": "Confirm the exact Oracle credential name and type, and add the verification URL."
+      "pendingNote": "Certificate not sent yet. Add the exact title and verification link."
+    },
+    {
+      "name": "Microsoft Data Fundamentals",
+      "issuer": "Microsoft",
+      "kind": "professional-certification",
+      "year": "2026",
+      "verifyUrl": "",
+      "credentialId": "",
+      "verified": false,
+      "pendingNote": "Certificate not sent yet. Confirm DP-900 exam vs Microsoft Learn course and add the link."
     },
     {
       "name": "IBM Data Science Professional Certificate",
       "issuer": "IBM (Coursera)",
       "kind": "course-certificate",
-      "year": "2025",
+      "year": "",
       "verifyUrl": "",
       "credentialId": "",
       "verified": false,
-      "pendingNote": "Add the Coursera verification URL."
+      "pendingNote": "Certificate not sent yet; year not confirmed."
     },
     {
       "name": "Data Analytics Job Simulation",
@@ -39,7 +112,8 @@
       "verifyUrl": "",
       "credentialId": "",
       "verified": false,
-      "pendingNote": "This is a Forage job simulation, not a professional certification. Add the Forage completion certificate URL."
+      "pendingNote": "Certificate not sent yet. Label as a job simulation, not a certification."
     }
-  ]
+  ],
+  "_note2": "Udemy 'Canva Course for Beginners' (26 Jul 2025) was sent but left out: not relevant to data roles. The TechSaksham certificates show no completion date (PDF created Dec 2023), so the year is left blank."
 }

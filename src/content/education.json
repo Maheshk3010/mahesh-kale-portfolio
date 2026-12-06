@@ -10,12 +10,11 @@
     },
     {
       "kind": "training-program",
-      "title": "Data Science Certification Program (professional training)",
-      "institution": "ExcelR Solutions, Pune",
-      "period": "July 2025 – January 2026",
-      "grade": "",
-      "verified": false,
-      "pendingNote": "Dates conflict with the ExcelR internship entry (Jun 2025 – Mar 2026). Confirm whether this was a training program, an internship, or both, and the exact dates."
+      "title": "Data Science Programme",
+      "institution": "ExcelR, Pune",
+      "period": "May 2025 – Mar 2026",
+      "grade": "Certificate of Excellence, Distinction (ID 21909/EXCELR/31032026)",
+      "verified": true
     }
   ]
 }

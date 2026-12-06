@@ -1,10 +1,10 @@
 {
   "experience": [
     {
-      "company": "ExcelR Solutions, Pune",
-      "role": "Data Science Intern",
+      "company": "ExcelR, Pune",
+      "role": "Data Scientist Intern",
       "type": "internship",
-      "period": "Jun 2025 – Mar 2026",
+      "period": "Sep 2025 – Feb 2026",
       "location": "Pune, Maharashtra, India",
       "responsibilities": [
         "Prepared, analysed and validated structured datasets",
@@ -14,8 +14,7 @@
         "Documented data-preparation steps, validation logic and analytical workflows"
       ],
       "tools": ["Python", "Pandas", "NumPy", "SQL", "MySQL", "Power BI", "Git", "Jupyter Notebook"],
-      "verified": false,
-      "pendingNote": "Confirm designation (internship vs training program) and exact dates; overlaps the ExcelR program entry. Confirm which tools were used in the internship itself (original list also had Scikit-learn, TensorFlow, Streamlit)."
+      "verified": true
     },
     {
       "company": "Sysslan IT Solutions",
@@ -26,7 +25,7 @@
       "responsibilities": [],
       "tools": ["SQL", "Power BI", "Advanced Excel", "Python", "MySQL"],
       "verified": false,
-      "pendingNote": "Original entry listed only skill keywords (SQL queries, data validation, data cleaning, KPI reporting, dashboard preparation, business reporting). Supply 3–5 actual tasks/deliverables, location and confirm dates."
+      "pendingNote": "Owner decision (7 Dec 2026): keep, but do not publish until the actual tasks are confirmed."
     },
     {
       "company": "Codveda Technologies",
@@ -37,7 +36,7 @@
       "responsibilities": [],
       "tools": ["Python", "Flask", "REST API", "SQLite", "MySQL", "Git"],
       "verified": false,
-      "pendingNote": "Original entry listed only skill keywords (Flask, REST APIs, CRUD, backend development, debugging, testing). Confirm dates, mode (remote/virtual?) and actual deliverables."
+      "pendingNote": "Owner decision (7 Dec 2026): belongs to the separate Python Backend & Full-Stack portfolio, not this one."
     }
   ]
 }

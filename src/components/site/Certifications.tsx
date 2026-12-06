@@ -37,8 +37,14 @@ export function Certifications() {
             </p>
             <h3 className="mt-3 font-display text-xl font-bold">{c.name}</h3>
             <p className="mt-1 text-muted-foreground">
-              {c.issuer} · {c.year}
+              {c.issuer}
+              {c.year && ` · ${c.year}`}
             </p>
+            {c.credentialId && (
+              <p className="mt-2 break-all font-mono text-xs text-muted-foreground">
+                ID: {c.credentialId}
+              </p>
+            )}
             {c.verifyUrl && (
               <a
                 href={c.verifyUrl}
