@@ -15,12 +15,7 @@
     "Operations Analyst",
     "Junior Business Analyst"
   ],
-  "coreTools": [
-    "SQL",
-    "Power BI",
-    "Advanced Excel",
-    "Python"
-  ],
+  "coreTools": ["SQL", "Power BI", "Advanced Excel", "Python"],
   "focusAreas": [
     "MIS reporting",
     "Data reconciliation",

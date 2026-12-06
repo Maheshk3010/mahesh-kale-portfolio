@@ -14,13 +14,7 @@
       "objective": "Build the month-end MIS an NBFC collections team uses, calculating every loan's DPD from the EMI schedule and payments rather than copying it from the LMS, and check every number twice.",
       "dataset": "Synthetic: 10,957 loans (₹148.4 crore disbursed, Jan 2024 – Jun 2025), about 135,000 EMI demand rows and 132,000 payments, Feb 2024 – Dec 2025 month ends (made by the project's own generator for a fictional lender)",
       "datasetSource": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/src/generate_data.py",
-      "tools": [
-        "Python",
-        "Pandas",
-        "SQL",
-        "Advanced Excel",
-        "Matplotlib"
-      ],
+      "tools": ["Python", "Pandas", "SQL", "Advanced Excel", "Matplotlib"],
       "implementation": [
         "Generator for loans, EMI schedules, NACH presentations, payments and an LMS month-end report, with realistic errors added on purpose and counted",
         "Cleaning with a log of every rule: branch spellings, duplicate rows, payments for unknown loans, zero or negative amounts (43 payments moved to an exception list)",
@@ -87,14 +81,7 @@
       "objective": "Load the raw marketplace tables into a reporting warehouse, check every KPI in SQL, and answer the delivery questions without being fooled by how and when reviews are written.",
       "dataset": "Olist Brazilian e-commerce: 99,441 orders, 112,650 items, 103,886 payments, 99,224 reviews; analysis window Jan 2017 – Aug 2018 (Kaggle, CC BY-NC-SA 4.0)",
       "datasetSource": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
-      "tools": [
-        "Python",
-        "Pandas",
-        "SQL",
-        "Star schema",
-        "Advanced Excel",
-        "Matplotlib"
-      ],
+      "tools": ["Python", "Pandas", "SQL", "Star schema", "Advanced Excel", "Matplotlib"],
       "implementation": [
         "Download with checksum and row-count checks; ETL into a star schema (orders, items, customers, sellers, products, dates)",
         "Every KPI rebuilt in SQL from the warehouse and compared with pandas",
@@ -159,14 +146,7 @@
       "objective": "Go beyond a feature-importance chart: compare like with like, choose a model by a fixed rule, test it once on unseen customers, and give the business a decision it can adjust.",
       "dataset": "IBM Telco customer churn sample: 7,043 customers, 1,869 (26.5%) left in the last month; one snapshot (IBM sample, Apache 2.0)",
       "datasetSource": "https://github.com/IBM/telco-customer-churn-on-icp4d",
-      "tools": [
-        "Python",
-        "Pandas",
-        "scikit-learn",
-        "SQL",
-        "Advanced Excel",
-        "Matplotlib"
-      ],
+      "tools": ["Python", "Pandas", "scikit-learn", "SQL", "Advanced Excel", "Matplotlib"],
       "implementation": [
         "Cleaning: 11 blank TotalCharges all belong to customers with tenure 0, so set to 0 and kept; TotalCharges left out of the model because it is almost exactly tenure x price",
         "Each churn gap measured inside the same contract and tenure band, averaged by group size, with a 500-sample bootstrap interval",
@@ -231,13 +211,7 @@
       "objective": "Move from raw transaction-level data to customer-level intelligence on acquisition, retention, repeat purchase behaviour and value.",
       "dataset": "UCI Online Retail II: 1,067,371 invoice lines, Dec 2009 – Dec 2011, amounts in GBP (UCI, CC BY 4.0)",
       "datasetSource": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
-      "tools": [
-        "Python",
-        "Pandas",
-        "SQL",
-        "Advanced Excel",
-        "Matplotlib"
-      ],
+      "tools": ["Python", "Pandas", "SQL", "Advanced Excel", "Matplotlib"],
       "implementation": [
         "Cleaning with a rule table: duplicates, missing customer IDs, non-merchandise codes, bad prices, cancellations",
         "Monthly acquisition cohorts and retention by month since first purchase",
@@ -302,13 +276,7 @@
       "objective": "Turn three exports that don't agree (operations, finance, targets) into a repeatable MIS that can be trusted, with every bad record listed and every KPI checked in pandas, SQL and Excel.",
       "dataset": "Synthetic: 11,588 order rows, 11,058 invoices and 15 branch targets for one quarter (Jul–Sep 2026) (made by the project's own generator for a fictional company)",
       "datasetSource": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/src/generate_data.py",
-      "tools": [
-        "Python",
-        "Pandas",
-        "SQL",
-        "Advanced Excel",
-        "Matplotlib"
-      ],
+      "tools": ["Python", "Pandas", "SQL", "Advanced Excel", "Matplotlib"],
       "implementation": [
         "Cleaning and validation: 60 duplicate rows removed, 461 branch names and 230 statuses fixed, 70 rows excluded with a reason and an owner",
         "Operations vs billing reconciliation: matched, amount mismatches, orders not invoiced, invoices with no order",
@@ -367,13 +335,7 @@
       "objective": "Build a repeatable workflow that moves data from several operational sources through staging, cleaning, validation and reconciliation into a reporting-ready warehouse.",
       "dataset": "",
       "datasetSource": "",
-      "tools": [
-        "SQL",
-        "MySQL",
-        "Python",
-        "Pandas",
-        "Power BI"
-      ],
+      "tools": ["SQL", "MySQL", "Python", "Pandas", "Power BI"],
       "implementation": [
         "Extract from multiple operational sources into a staging layer",
         "Clean and transform with Python/Pandas",
@@ -438,11 +400,7 @@
       "objective": "Turn customer-level data into a structured churn analysis workflow and evaluate churn-risk models.",
       "dataset": "",
       "datasetSource": "",
-      "tools": [
-        "Python",
-        "Pandas",
-        "Scikit-learn"
-      ],
+      "tools": ["Python", "Pandas", "Scikit-learn"],
       "implementation": [
         "Data profiling and cleaning",
         "Exploratory data analysis of churn patterns",
@@ -478,10 +436,7 @@
       "objective": "",
       "dataset": "",
       "datasetSource": "",
-      "tools": [
-        "Python",
-        "Pandas"
-      ],
+      "tools": ["Python", "Pandas"],
       "implementation": [],
       "findings": [],
       "results": [],
@@ -509,14 +464,7 @@
       "objective": "Compare clustering models, build cluster-based recommenders and deploy a Streamlit app.",
       "dataset": "Amazon Electronics ratings: 7,824,482 ratings from 4.2M users on 476K products (99.9996% sparse); filtered to 42,941 ratings from 1,532 active users on 2,263 products.",
       "datasetSource": "",
-      "tools": [
-        "Python",
-        "Pandas",
-        "NumPy",
-        "Scikit-learn",
-        "SciPy",
-        "Streamlit"
-      ],
+      "tools": ["Python", "Pandas", "NumPy", "Scikit-learn", "SciPy", "Streamlit"],
       "implementation": [
         "Filtered to users with ≥ 50 ratings and products with ≥ 10 ratings",
         "User–product matrix, L2 normalisation and 10-component TruncatedSVD",
@@ -608,10 +556,7 @@
       "objective": "",
       "dataset": "",
       "datasetSource": "",
-      "tools": [
-        "Python",
-        "Pandas"
-      ],
+      "tools": ["Python", "Pandas"],
       "implementation": [],
       "findings": [],
       "results": [],
