@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
 import heroChart from "@/content/heroChart.json";
 import { profile } from "@/content";
-import { motionEase } from "@/lib/motion";
 
 const W = 420;
 const H = 170;
@@ -10,7 +8,6 @@ const PAD = { l: 8, r: 46, t: 18, b: 26 };
 
 /** Real GNPA series from the Loan MIS project, drawn once on load. */
 function GnpaChart() {
-  const reduced = useReducedMotion();
   const pts = heroChart.points;
   const max = Math.max(...pts.map((p) => p.gnpaPct));
   const x = (i: number) => PAD.l + (i * (W - PAD.l - PAD.r)) / (pts.length - 1);
@@ -57,30 +54,24 @@ function GnpaChart() {
           stroke="currentColor"
           strokeOpacity="0.25"
         />
-        <motion.path
+        <path
           d={area}
           fill="url(#gnpa-area)"
-          initial={{ opacity: reduced ? 1 : 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: reduced ? 0 : 1.4 }}
+          className="chart-fade"
+          style={{ animationDelay: "1.4s" }}
         />
-        <motion.path
+        <path
           d={line}
           fill="none"
           stroke="var(--primary)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: reduced ? 1 : 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.6, delay: reduced ? 0 : 0.35, ease: motionEase }}
+          pathLength={1}
+          className="chart-draw"
         />
         {junIdx >= 0 && (
-          <motion.g
-            initial={{ opacity: reduced ? 1 : 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: reduced ? 0 : 1.6 }}
-          >
+          <g className="chart-fade" style={{ animationDelay: "1.6s" }}>
             <line
               x1={x(junIdx)}
               x2={x(junIdx)}
@@ -98,16 +89,15 @@ function GnpaChart() {
             >
               last new loans
             </text>
-          </motion.g>
+          </g>
         )}
-        <motion.circle
+        <circle
           cx={x(pts.length - 1)}
           cy={y(last.gnpaPct)}
           r="4"
           fill="var(--primary)"
-          initial={{ scale: reduced ? 1 : 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: reduced ? 0 : 1.9 }}
+          className="chart-fade"
+          style={{ animationDelay: "1.9s" }}
         />
         <text x={PAD.l} y={H - 8} className="fill-muted-foreground text-[11px]">
           {label(pts[0].month)}
