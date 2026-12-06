@@ -24,5 +24,23 @@
     "BFSI collections metrics",
     "Customer analytics"
   ],
-  "valueLine": "I turn messy business data into reliable MIS reports and clear KPIs that managers can act on."
+  "valueLine": "I turn messy business data into reliable MIS reports and clear KPIs that managers can act on.",
+  "shortSummary": "SQL, Advanced Excel and Python for cleaning, validating and reconciling data, with every headline number checked twice.",
+  "proofPoints": [
+    {
+      "value": "5",
+      "label": "end-to-end projects, from raw data to a checked report",
+      "source": "projects.json: five main projects with status completed and evidenceStatus verified-run"
+    },
+    {
+      "value": "5 / 5",
+      "label": "projects with KPIs cross-checked in SQL against Python",
+      "source": "sql_check.py (Loan, Churn), sql_warehouse.py (Sales), sql_crosscheck.py (Retention, MIS): each asserts SQL == pandas and stops the run otherwise. Checked 7 Dec 2026."
+    },
+    {
+      "value": "120 / 120",
+      "label": "planted data errors caught by reconciliation (Loan MIS, synthetic test data)",
+      "source": "Loan-Portfolio-Collections-MIS tests/test_project.py::test_lms_reconciliation_finds_every_planted_error"
+    }
+  ]
 }

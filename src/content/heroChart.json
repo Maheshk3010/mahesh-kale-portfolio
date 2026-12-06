@@ -1,0 +1,100 @@
+{
+  "_source": "Loan-Portfolio-Collections-MIS/output/portfolio_monthly.csv (gnpa_pct x 100), copied 7 Dec 2026. Synthetic data.",
+  "title": "GNPA % by month end",
+  "project": "loan-portfolio-collections-mis",
+  "note": "Loan Portfolio & Collections MIS \u00b7 synthetic data",
+  "points": [
+    {
+      "month": "2024-02",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-03",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-04",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-05",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-06",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-07",
+      "gnpaPct": 0.0
+    },
+    {
+      "month": "2024-08",
+      "gnpaPct": 0.09
+    },
+    {
+      "month": "2024-09",
+      "gnpaPct": 0.27
+    },
+    {
+      "month": "2024-10",
+      "gnpaPct": 0.45
+    },
+    {
+      "month": "2024-11",
+      "gnpaPct": 0.64
+    },
+    {
+      "month": "2024-12",
+      "gnpaPct": 0.95
+    },
+    {
+      "month": "2025-01",
+      "gnpaPct": 1.21
+    },
+    {
+      "month": "2025-02",
+      "gnpaPct": 1.38
+    },
+    {
+      "month": "2025-03",
+      "gnpaPct": 1.62
+    },
+    {
+      "month": "2025-04",
+      "gnpaPct": 1.76
+    },
+    {
+      "month": "2025-05",
+      "gnpaPct": 2.11
+    },
+    {
+      "month": "2025-06",
+      "gnpaPct": 2.32
+    },
+    {
+      "month": "2025-07",
+      "gnpaPct": 2.66
+    },
+    {
+      "month": "2025-08",
+      "gnpaPct": 3.09
+    },
+    {
+      "month": "2025-09",
+      "gnpaPct": 3.72
+    },
+    {
+      "month": "2025-10",
+      "gnpaPct": 4.39
+    },
+    {
+      "month": "2025-11",
+      "gnpaPct": 5.15
+    },
+    {
+      "month": "2025-12",
+      "gnpaPct": 5.8
+    }
+  ]
+}
