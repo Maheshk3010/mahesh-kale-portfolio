@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Github } from "lucide-react";
 import { mainProjects, supportingProjects } from "@/content";
 import { inView, revealUp, stagger } from "@/lib/motion";
-import { ProjectCaseStudy } from "./ProjectCaseStudy";
+import { ProjectCard } from "./ProjectCard";
 import { Section } from "./Section";
 import { StatusBadge } from "./StatusBadge";
 
@@ -12,13 +12,19 @@ export function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Analytics and reporting projects"
-      description="Each project lists its current status. Numbers and screenshots appear only where there is supporting evidence."
+      description="Five end-to-end projects. Each card shows one finding; the full case study has the data, method, checks, charts and limitations."
     >
-      <div className="grid gap-8">
-        {mainProjects.map((project) => (
-          <ProjectCaseStudy key={project.slug} project={project} />
+      <motion.div
+        variants={stagger(0, 0.08)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={inView}
+        className="grid gap-6 lg:grid-cols-2"
+      >
+        {mainProjects.map((project, i) => (
+          <ProjectCard key={project.slug} project={project} featured={i === 0} />
         ))}
-      </div>
+      </motion.div>
 
       {supportingProjects.length > 0 && (
         <div className="mt-16">

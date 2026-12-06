@@ -11,7 +11,14 @@ import { StatusBadge } from "./StatusBadge";
  * plus an evidence panel for real screenshots, SQL samples and validation notes.
  * Empty fields are not rendered. Nothing here generates sample output.
  */
-export function ProjectCaseStudy({ project }: { project: Project }) {
+export function ProjectCaseStudy({
+  project,
+  headingLevel = "h3",
+}: {
+  project: Project;
+  headingLevel?: "h1" | "h3";
+}) {
+  const Heading = headingLevel;
   const textFields: [string, string][] = [
     ["Business problem", project.problem],
     ["Objective", project.objective],
@@ -41,12 +48,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       >
         <div className="min-w-0 max-w-3xl">
           <p className="label-mono text-muted-foreground">{project.category}</p>
-          <h3
+          <Heading
             id={`${project.slug}-title`}
             className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-3xl"
           >
             {project.title}
-          </h3>
+          </Heading>
           <p className="mt-3 text-base leading-7 text-muted-foreground">{project.summary}</p>
         </div>
         <StatusBadge status={project.status} />

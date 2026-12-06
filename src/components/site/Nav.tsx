@@ -14,7 +14,7 @@ import { navItems } from "./navItems";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("#top");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -24,6 +24,9 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
+    // Highlight sections only on the home page; on project pages no item is "current".
+    if (window.location.pathname !== "/") return;
+    setActive("#top");
     const sections = navItems
       .map(({ href }) => document.querySelector<HTMLElement>(href))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -48,14 +51,14 @@ export function Nav() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
         aria-label="Primary"
       >
-        <a href="#top" className="min-w-0 font-display text-lg font-bold tracking-tight">
+        <a href="/#top" className="min-w-0 font-display text-lg font-bold tracking-tight">
           {profile.displayName}
         </a>
         <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map(({ href, label }) => (
             <li key={href}>
               <a
-                href={href}
+                href={`/${href}`}
                 aria-current={active === href ? "location" : undefined}
                 className="nav-link px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
@@ -91,7 +94,7 @@ export function Nav() {
                   <li key={href}>
                     <SheetClose asChild>
                       <a
-                        href={href}
+                        href={`/${href}`}
                         aria-current={active === href ? "location" : undefined}
                         className={`block border-b border-border py-3.5 text-lg font-medium ${active === href ? "text-primary" : "text-foreground"}`}
                       >
