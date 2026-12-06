@@ -1,8 +1,10 @@
 {
   "email": "maheshkale1030@gmail.com",
   "phone": "",
-  "showPhone": true,
+  "showPhone": false,
   "linkedin": "https://www.linkedin.com/in/maheshkale3010/",
   "github": "https://github.com/Maheshk3010",
-  "location": "Pune, Maharashtra, India"
+  "location": "Pune, Maharashtra, India",
+  "kaggle": "https://www.kaggle.com/maheshskale",
+  "_note": "Phone removed from the published source (7 Dec 2026): a hidden value would still ship inside the public JavaScript. Add it back here only if Mahesh approves showing it."
 }

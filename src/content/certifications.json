@@ -34,9 +34,10 @@
       "issuer": "Infosys Springboard",
       "kind": "course-certificate",
       "year": "2024",
-      "verifyUrl": "",
+      "verifyUrl": "https://verify.onwingspan.com",
       "credentialId": "",
-      "verified": true
+      "verified": true,
+      "pendingNote": "Verification is by QR code on the certificate at verify.onwingspan.com (general page, as printed)."
     },
     {
       "name": "Getting Started with Enterprise Data Science",
@@ -48,13 +49,14 @@
       "verified": true
     },
     {
-      "name": "Data Analysis with Python to Fuel AI Applications",
+      "name": "Data analysis with python to fuel AI applications",
       "issuer": "TechSaksham (Microsoft & SAP, by Edunet Foundation)",
       "kind": "course-certificate",
       "year": "",
       "verifyUrl": "",
       "credentialId": "TSPLMS23_15564",
-      "verified": true
+      "verified": true,
+      "pendingNote": "Completion date not visible in source; ID printed as TSPLMS23_15564."
     },
     {
       "name": "Fundamentals of Artificial Intelligence and Machine Learning",
@@ -63,10 +65,11 @@
       "year": "",
       "verifyUrl": "",
       "credentialId": "TSPLMS23_15564",
-      "verified": true
+      "verified": true,
+      "pendingNote": "Completion date not visible in source; ID printed as TSPLMS23_15564 (same as the other TechSaksham certificate)."
     },
     {
-      "name": "Data Science and Machine Learning (two-week certificate programme)",
+      "name": "Data Science and Machine Learning certificate program cum internship (two weeks)",
       "issuer": "YBI Foundation",
       "kind": "course-certificate",
       "year": "2023",

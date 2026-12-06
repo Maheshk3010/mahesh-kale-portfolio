@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Download, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { BarChart3, Download, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { contact, hasResume, resume } from "@/content";
 import { inView, revealUp } from "@/lib/motion";
 import { Section } from "./Section";
@@ -23,6 +23,13 @@ export function Contact() {
       external: true,
     },
     { label: "GitHub", value: "Maheshk3010", href: contact.github, icon: Github, external: true },
+    {
+      label: "Kaggle",
+      value: "maheshskale",
+      href: contact.kaggle,
+      icon: BarChart3,
+      external: true,
+    },
   ].filter((l): l is NonNullable<typeof l> => Boolean(l));
 
   return (

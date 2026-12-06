@@ -6,37 +6,10 @@
       "type": "internship",
       "period": "Sep 2025 – Feb 2026",
       "location": "Pune, Maharashtra, India",
-      "responsibilities": [
-        "Prepared, analysed and validated structured datasets",
-        "Data cleaning, reconciliation, consistency checks and discrepancy analysis",
-        "Statistical analysis and pattern identification",
-        "KPI dashboards using Power Query and DAX",
-        "Documented data-preparation steps, validation logic and analytical workflows"
-      ],
-      "tools": ["Python", "Pandas", "NumPy", "SQL", "MySQL", "Power BI", "Git", "Jupyter Notebook"],
-      "verified": true
-    },
-    {
-      "company": "Sysslan IT Solutions",
-      "role": "Data Analyst Intern",
-      "type": "internship",
-      "period": "May 2026 – Jun 2026",
-      "location": "",
       "responsibilities": [],
-      "tools": ["SQL", "Power BI", "Advanced Excel", "Python", "MySQL"],
-      "verified": false,
-      "pendingNote": "Owner decision (7 Dec 2026): keep, but do not publish until the actual tasks are confirmed."
-    },
-    {
-      "company": "Codveda Technologies",
-      "role": "Python Development Intern",
-      "type": "internship",
-      "period": "Jul 2026 – Aug 2026",
-      "location": "",
-      "responsibilities": [],
-      "tools": ["Python", "Flask", "REST API", "SQLite", "MySQL", "Git"],
-      "verified": false,
-      "pendingNote": "Owner decision (7 Dec 2026): belongs to the separate Python Backend & Full-Stack portfolio, not this one."
+      "tools": [],
+      "verified": true,
+      "pendingNote": "Responsibilities and tools left out until Mahesh confirms them or a document is available (7 Dec 2026)."
     }
   ]
 }

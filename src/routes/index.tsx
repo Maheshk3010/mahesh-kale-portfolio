@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
             addressRegion: "Maharashtra",
             addressCountry: "IN",
           },
-          sameAs: [contact.github, contact.linkedin],
+          sameAs: [contact.github, contact.linkedin, contact.kaggle],
           knowsAbout: [...profile.coreTools, ...profile.focusAreas],
         }),
       },
