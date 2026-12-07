@@ -44,6 +44,11 @@
       "evidence": {
         "screenshots": [
           {
+            "src": "/projects/loan-portfolio-collections-mis/00_excel_dashboard.webp",
+            "alt": "One-page Excel dashboard: five KPI cards, asset quality and collections trends, GNPA by branch and POS by DPD bucket",
+            "caption": "Dashboard sheet of the Excel workbook (December 2025, synthetic data)"
+          },
+          {
             "src": "/projects/loan-portfolio-collections-mis/01_book_and_asset_quality.webp",
             "alt": "POS by month with GNPA and 30+ DPD lines",
             "caption": "Book size and asset quality by month end"
