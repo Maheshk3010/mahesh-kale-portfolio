@@ -8,6 +8,7 @@ import {
   education,
   experience,
   hasResume,
+  skillGroups,
   mainProjects,
   profile,
   resume,
@@ -21,6 +22,8 @@ export interface MahiAnswer {
   text: string;
   links?: MahiLink[];
   suggestions?: string[];
+  /** Show the "write to Mahesh" form under this answer. */
+  compose?: boolean;
 }
 
 interface Kpi {
@@ -34,10 +37,10 @@ const kpiNames = (k: Kpi) =>
   [k.name, ...k.name.split(/[()]/)].map((t) => t.replace(/[%\s]+$/, "").trim()).filter(Boolean);
 
 export const starterQuestions = [
-  "Which project should I look at first?",
-  "What tools does Mahesh use?",
-  "Is he available to join?",
-  "How do I contact him?",
+  "Show all projects",
+  "What are his skills?",
+  "Certificates",
+  "Email Mahesh",
 ];
 
 const norm = (s: string) =>
@@ -166,10 +169,25 @@ export function answer(raw: string): MahiAnswer {
       links: contactLinks,
     };
 
-  if (has(q, ["contact", "email", "mail", "reach", "hire", "interview", "linkedin", "connect"]))
+  if (
+    has(q, [
+      "contact",
+      "email",
+      "mail",
+      "message",
+      "write",
+      "reach",
+      "hire",
+      "interview",
+      "linkedin",
+      "connect",
+      "send",
+    ])
+  )
     return {
-      text: `You can email ${profile.displayName} at ${contact.email}, or message him on LinkedIn.`,
-      links: contactLinks,
+      text: `Write your message below and it opens in your own email app, addressed to ${contact.email}. You can also reach him on LinkedIn.`,
+      links: contactLinks.slice(1),
+      compose: true,
     };
 
   if (has(q, ["resume", "cv"]))
@@ -237,10 +255,13 @@ export function answer(raw: string): MahiAnswer {
       text: `A good place to start is the featured project.\n\n${projectAnswer(mainProjects[0].slug)!.text}`,
     };
 
-  if (has(q, ["project", "work", "portfolio", "another"]))
+  if (has(q, ["project", "work", "portfolio", "another", "all"]))
     return {
-      text: `There are ${mainProjects.length} end-to-end projects:\n• ${mainProjects.map((p) => p.title).join("\n• ")}`,
-      suggestions: mainProjects.map((p) => p.title),
+      text: `${mainProjects.length} end-to-end projects, each from raw data to a checked report:\n${mainProjects
+        .map((p, i) => `${i + 1}. ${p.title} (${p.category}): ${p.tools.slice(0, 4).join(", ")}`)
+        .join("\n")}\n\nAsk about any one for its key finding.`,
+      links: mainProjects.map((p) => ({ label: p.title, href: `/projects/${p.slug}` })),
+      suggestions: ["Which project should I look at first?", "What are his skills?"],
     };
 
   if (has(q, ["intern", "experience", "excelr", "company", "worked"])) {
@@ -273,7 +294,14 @@ export function answer(raw: string): MahiAnswer {
   if (has(q, ["certif", "course", "credential"]))
     return {
       text: `Certificates:\n• ${credentials.map((c) => `${c.name} (${c.issuer}${c.year ? `, ${c.year}` : ""})`).join("\n• ")}`,
-      links: [{ label: "Certifications", href: "/#certifications" }],
+      links: [
+        { label: "Certifications section", href: "/#certifications" },
+        ...credentials
+          .filter((c) => c.verifyUrl)
+          .slice(0, 4)
+          .map((c) => ({ label: `Verify: ${c.issuer}`, href: c.verifyUrl })),
+      ],
+      suggestions: ["Education", "Email Mahesh"],
     };
 
   if (has(q, ["power bi", "dashboard", "tableau"]))
@@ -282,10 +310,18 @@ export function answer(raw: string): MahiAnswer {
       links: [{ label: "Loan MIS case study", href: "/projects/loan-portfolio-collections-mis" }],
     };
 
-  if (has(q, ["skill", "tool", "sql", "python", "excel", "pandas", "stack", "know", "tech"]))
+  if (
+    has(q, ["skill", "tool", "sql", "python", "excel", "pandas", "stack", "know", "tech", "can he"])
+  )
     return {
-      text: `Core tools: ${profile.coreTools.join(", ")}. Focus areas: ${profile.focusAreas.join(", ")}. Each project page shows exactly which tools it used.`,
-      links: [{ label: "Skills", href: "/#skills" }],
+      text: `${skillGroups
+        .map((g) => {
+          const used = mainProjects.filter((p) => p.tools.some((t) => g.match.includes(t))).length;
+          return `${g.name}: ${g.items.join(", ")}${used ? ` (used in ${used} of ${mainProjects.length} projects)` : " (no finished project uses it yet)"}`;
+        })
+        .join("\n\n")}\n\nFocus areas: ${profile.focusAreas.join(", ")}.`,
+      links: [{ label: "Skills section", href: "/#skills" }],
+      suggestions: ["Show all projects", "Certificates"],
     };
 
   if (has(q, ["salary", "ctc", "package", "expect"]))

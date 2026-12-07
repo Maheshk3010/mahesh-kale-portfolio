@@ -1,36 +1,7 @@
 import { motion } from "motion/react";
-import { projects } from "@/content";
+import { projects, skillGroups as groups } from "@/content";
 import { inView, revealUp, stagger } from "@/lib/motion";
 import { Section } from "./Section";
-
-const groups = [
-  {
-    name: "SQL",
-    match: ["SQL", "MySQL"],
-    items: ["Joins", "CTEs", "Window functions", "Group by & aggregations", "Subqueries"],
-  },
-  {
-    name: "Power BI",
-    match: ["Power BI", "DAX", "Power Query"],
-    items: ["DAX measures", "Power Query", "Data modelling", "KPI dashboards", "Drill-through"],
-  },
-  {
-    name: "Advanced Excel",
-    match: ["Advanced Excel"],
-    items: [
-      "Pivot tables",
-      "XLOOKUP / INDEX-MATCH",
-      "SUMIFS / COUNTIFS",
-      "MIS reports",
-      "Data validation",
-    ],
-  },
-  {
-    name: "Python",
-    match: ["Python", "Pandas", "NumPy"],
-    items: ["Pandas", "NumPy", "Data cleaning", "EDA", "Automation scripts"],
-  },
-];
 
 export function Skills() {
   const completed = projects.filter((p) => p.status === "completed");

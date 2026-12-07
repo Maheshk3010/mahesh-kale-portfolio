@@ -1,6 +1,71 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { answer, starterQuestions, type MahiAnswer } from "@/lib/mahi";
+import { contact } from "@/content";
+
+function ComposeForm() {
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [msg, setMsg] = useState("");
+  const send = (e: FormEvent) => {
+    e.preventDefault();
+    const who = [name.trim(), company.trim()].filter(Boolean).join(", ");
+    const subject = `Portfolio enquiry${who ? ` from ${who}` : ""}`;
+    const body = `Hi Mahesh,\n\n${msg.trim()}\n\n${name.trim()}${company.trim() ? `\n${company.trim()}` : ""}`;
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  const field =
+    "min-h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary";
+  return (
+    <form
+      onSubmit={send}
+      className="mt-3 grid gap-2 rounded-md border border-border p-3"
+      aria-label="Write to Mahesh"
+    >
+      <label className="grid gap-1 text-xs text-muted-foreground">
+        Your name
+        <input
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={80}
+          className={field}
+          autoComplete="name"
+        />
+      </label>
+      <label className="grid gap-1 text-xs text-muted-foreground">
+        Company (optional)
+        <input
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+          maxLength={80}
+          className={field}
+          autoComplete="organization"
+        />
+      </label>
+      <label className="grid gap-1 text-xs text-muted-foreground">
+        Message
+        <textarea
+          required
+          value={msg}
+          onChange={(e) => setMsg(e.target.value)}
+          maxLength={1000}
+          rows={3}
+          className={`${field} py-2`}
+        />
+      </label>
+      <button
+        type="submit"
+        className="min-h-10 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+      >
+        Open in my email app
+      </button>
+      <p className="text-xs text-muted-foreground">
+        Nothing is sent from this site. Your email app opens with the message ready; you press send.
+      </p>
+    </form>
+  );
+}
 
 interface Turn {
   from: "visitor" | "mahi";
@@ -10,7 +75,7 @@ interface Turn {
 const intro: Turn = {
   from: "mahi",
   a: {
-    text: "Hi, I'm Mahi. I answer questions about Mahesh's work using only what is on this site. Nothing you type is saved.",
+    text: "Hi, I'm Mahi. Ask me about Mahesh's projects, skills, certificates or education, or write him an email from here. I only answer from what is on this site, and nothing you type is saved.",
     suggestions: starterQuestions,
   },
 };
@@ -54,11 +119,20 @@ export default function MahiPanel({ onClose }: { onClose: () => void }) {
       className="fixed inset-x-2 bottom-20 z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-lg border border-border-strong bg-card text-card-foreground shadow-2xl sm:inset-x-auto sm:bottom-24 sm:right-6 sm:w-[23rem]"
     >
       <header className="flex items-center justify-between border-b border-border px-4 py-3">
-        <div>
-          <p className="font-display font-semibold">Mahi</p>
-          <p className="text-xs text-muted-foreground">
-            Portfolio guide · answers from this site only
-          </p>
+        <div className="flex items-center gap-3">
+          <img
+            src="/images/mahesh-kale-480.webp"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover object-top"
+          />
+          <div>
+            <p className="font-display font-semibold">Mahi</p>
+            <p className="text-xs text-muted-foreground">
+              Portfolio guide · answers from this site only
+            </p>
+          </div>
         </div>
         <button
           type="button"
@@ -81,6 +155,7 @@ export default function MahiPanel({ onClose }: { onClose: () => void }) {
               }
             >
               <p className="whitespace-pre-line leading-relaxed">{t.a.text}</p>
+              {t.a.compose && i === turns.length - 1 && <ComposeForm />}
               {t.a.links && (
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {t.a.links.map((l) => (

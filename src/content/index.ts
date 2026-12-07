@@ -8,6 +8,7 @@ import educationJson from "./education.json";
 import experienceJson from "./experience.json";
 import certificationsJson from "./certifications.json";
 import projectsJson from "./projects.json";
+export { skillGroups } from "./skills";
 
 export type ProjectStatus = "completed" | "in-progress" | "planned";
 /** What has been checked: re-run end to end, checked from saved notebook outputs, or files not yet published. */
