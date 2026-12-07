@@ -1,3 +1,4 @@
+import { shotSrcSet } from "@/lib/img";
 import { motion } from "motion/react";
 import { ArrowUpRight, Github, ImageOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -36,7 +37,8 @@ export function ProjectCaseStudy({
     <motion.article
       id={project.slug}
       variants={stagger(0, 0.06)}
-      initial="hidden"
+      // On its own page the case study is the main content: show it at once instead of waiting for the script.
+      initial={headingLevel === "h1" ? false : "hidden"}
       whileInView="visible"
       viewport={inView}
       className="glass-card scroll-mt-20 p-5 sm:p-8"
@@ -129,6 +131,8 @@ export function ProjectCaseStudy({
                 <figure key={shot.src} className="border border-border bg-background">
                   <img
                     src={shot.src}
+                    srcSet={shotSrcSet(shot.src)}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
                     alt={shot.alt}
                     loading="lazy"
                     decoding="async"

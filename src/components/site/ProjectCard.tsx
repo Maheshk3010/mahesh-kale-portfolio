@@ -1,3 +1,4 @@
+import { shotSrcSet } from "@/lib/img";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowRight, Github } from "lucide-react";
@@ -28,6 +29,8 @@ export function ProjectCard({
         >
           <img
             src={shot.src}
+            srcSet={shotSrcSet(shot.src)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt={shot.alt}
             loading="lazy"
             decoding="async"
