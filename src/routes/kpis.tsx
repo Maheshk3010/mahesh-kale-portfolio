@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { MahiGuide } from "@/components/site/MahiGuide";
 import kpiData from "@/content/kpis.json";
 import { projects, site } from "@/content";
 
@@ -121,6 +122,7 @@ function KpiPage() {
         </div>
       </main>
       <Footer />
+      <MahiGuide />
     </MotionConfig>
   );
 }

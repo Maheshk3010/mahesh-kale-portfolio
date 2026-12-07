@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { MahiGuide } from "@/components/site/MahiGuide";
 import { ProjectCaseStudy } from "@/components/site/ProjectCaseStudy";
 import { mainProjects, projects, site } from "@/content";
 
@@ -103,6 +104,7 @@ function ProjectPage() {
         </div>
       </main>
       <Footer />
+      <MahiGuide />
     </MotionConfig>
   );
 }

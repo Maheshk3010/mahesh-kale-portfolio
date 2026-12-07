@@ -11,6 +11,7 @@ import { Skills } from "@/components/site/Skills";
 import { Certifications } from "@/components/site/Certifications";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { MahiGuide } from "@/components/site/MahiGuide";
 import { contact, profile, site } from "@/content";
 
 // All page-level SEO lives here (title, description, canonical, Open Graph, Twitter, JSON-LD).
@@ -80,6 +81,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <MahiGuide />
     </MotionConfig>
   );
 }
