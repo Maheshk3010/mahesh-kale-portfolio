@@ -1,0 +1,237 @@
+{
+  "_note": "Definitions copied from each project's docs (METHOD.md / KPI_DEFINITIONS.md) on 7 Dec 2026. Churn terms are standard definitions written in plain words; the Churn repo link is left out until its folder layout is fixed.",
+  "kpis": [
+    {
+      "name": "DPD (days past due)",
+      "definition": "Days between the month end and the due date of the oldest EMI that is still unpaid. Payments clear the oldest EMI first.",
+      "note": "0 when nothing is overdue.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "DPD buckets",
+      "definition": "Current (0), SMA-0 (1–30), SMA-1 (31–60), SMA-2 (61–90), NPA (over 90 DPD).",
+      "note": "RBI special-mention-account naming.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "GNPA %",
+      "definition": "POS of loans over 90 DPD ÷ POS of all active loans.",
+      "note": "Uses outstanding principal (POS), not loan count. Falls or rises with the size of the book as well as with bad loans.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "30+ DPD %",
+      "definition": "POS of loans over 30 DPD ÷ POS of all active loans.",
+      "note": "An earlier warning than GNPA.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "Current-bucket CE",
+      "definition": "Of the loans that were Current at the previous month end, the share still Current at this month end.",
+      "note": "Shows whether borrowers who were paying kept paying.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "Billing CE",
+      "definition": "Share of loans with an EMI due this month that have no overdue at all at month end.",
+      "note": "",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "Total CE",
+      "definition": "Regular collections in the month ÷ (EMIs due in the month + overdue at the start of the month).",
+      "note": "Falls when old overdue builds up, even if current borrowers pay.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "NACH bounce rate",
+      "definition": "Bounced NACH presentations ÷ all presentations in the month.",
+      "note": "A bounce is not a loss: many bounced EMIs are collected later the same month.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "Roll rate",
+      "definition": "Share of loans in bucket X at one month end that are in bucket Y at the next month end.",
+      "note": "",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "Vintage 30+ at MOB k",
+      "definition": "Loans disbursed in a month that are over 30 DPD at k months on book ÷ all loans disbursed that month.",
+      "note": "Compares loans of different months at the same age.",
+      "project": "loan-portfolio-collections-mis",
+      "source": "https://github.com/Maheshk3010/Loan-Portfolio-Collections-MIS/blob/main/docs/METHOD.md",
+      "domain": "Banking & lending (BFSI)"
+    },
+    {
+      "name": "On-time delivery %",
+      "definition": "Orders with TAT ≤ promised TAT ÷ orders with a measured TAT.",
+      "note": "Promised TAT: 48 h for Pune & Mumbai, 72 h for the other branches.",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "TAT (hours)",
+      "definition": "Delivered timestamp − order created timestamp.",
+      "note": "Only when a delivery timestamp exists.",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "Return rate",
+      "definition": "Returned ÷ (Delivered + Returned).",
+      "note": "The denominator is orders that reached the customer.",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "Net revenue (INR)",
+      "definition": "Sum of order value for Delivered orders.",
+      "note": "Excludes Returned, Cancelled and In Transit.",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "Orders / revenue achievement",
+      "definition": "Actual ÷ target, for orders and for net revenue.",
+      "note": "",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "SLA status",
+      "definition": "'Met' if actual on-time % ≥ target on-time %, per branch per month.",
+      "note": "",
+      "project": "mis-reporting-automation",
+      "source": "https://github.com/Maheshk3010/MIS-Reporting-Automation-Operations-Performance/blob/main/docs/KPI_DEFINITIONS.md",
+      "domain": "Operations MIS"
+    },
+    {
+      "name": "Revenue",
+      "definition": "Sum of item prices of fulfilled orders, in Brazilian reais (R$).",
+      "note": "Freight is reported separately and not included.",
+      "project": "sales-performance-intelligence",
+      "source": "https://github.com/Maheshk3010/Sales-Performance-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "AOV (average order value)",
+      "definition": "Revenue ÷ fulfilled orders.",
+      "note": "",
+      "project": "sales-performance-intelligence",
+      "source": "https://github.com/Maheshk3010/Sales-Performance-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "Late delivery",
+      "definition": "Delivered on a calendar day after the estimated delivery date.",
+      "note": "Late rate = late ÷ delivered orders with a delivery date.",
+      "project": "sales-performance-intelligence",
+      "source": "https://github.com/Maheshk3010/Sales-Performance-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "Promised days",
+      "definition": "Estimated delivery date − purchase date.",
+      "note": "",
+      "project": "sales-performance-intelligence",
+      "source": "https://github.com/Maheshk3010/Sales-Performance-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "Low review",
+      "definition": "A review of 1 or 2 stars.",
+      "note": "One review per order; the latest answered one is kept.",
+      "project": "sales-performance-intelligence",
+      "source": "https://github.com/Maheshk3010/Sales-Performance-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "Active customer (month)",
+      "definition": "Net revenue in the month above zero, with cancellations included.",
+      "note": "Rounded to 2 decimals so floating-point remainders don't count as activity.",
+      "project": "customer-retention-cohort",
+      "source": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "Cohort retention",
+      "definition": "Active customers in month k ÷ customers in the cohort (cohort = first active month).",
+      "note": "",
+      "project": "customer-retention-cohort",
+      "source": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "YoY retention",
+      "definition": "Customers active in both years ÷ customers active in year 1.",
+      "note": "Year 1 = Dec 2009 – Nov 2010, year 2 = Dec 2010 – Nov 2011.",
+      "project": "customer-retention-cohort",
+      "source": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "E-commerce & retail"
+    },
+    {
+      "name": "RFM scores",
+      "definition": "Recency (days since last purchase day), Frequency (purchase days), Monetary (net revenue), each scored 1–5 with tied customers given the same score.",
+      "note": "",
+      "project": "customer-retention-cohort",
+      "source": "https://github.com/Maheshk3010/Customer-Retention-Cohort-Intelligence/blob/main/docs/METHOD.md",
+      "domain": "Customer analytics"
+    },
+    {
+      "name": "Churn rate",
+      "definition": "Customers who left in the period ÷ all customers at the start.",
+      "note": "In the Telco data: 1,869 of 7,043 (26.5%) left in the last month.",
+      "project": "customer-churn-analysis",
+      "source": "",
+      "domain": "Customer analytics"
+    },
+    {
+      "name": "ROC AUC",
+      "definition": "The chance that a randomly chosen leaver gets a higher score than a randomly chosen stayer. 0.5 = no better than chance, 1 = perfect ranking.",
+      "note": "Measures ranking, not accuracy. It says nothing about how many predictions are right at a given cut-off.",
+      "project": "customer-churn-analysis",
+      "source": "",
+      "domain": "Customer analytics"
+    },
+    {
+      "name": "Lift and capture",
+      "definition": "Lift = churn rate in a score group ÷ overall churn rate. Capture = share of all leavers found in the top X% of scores.",
+      "note": "Answers 'if we call the top 30%, how many leavers do we reach?'",
+      "project": "customer-churn-analysis",
+      "source": "",
+      "domain": "Customer analytics"
+    },
+    {
+      "name": "Expected monthly loss",
+      "definition": "Churn score × monthly charge, summed over customers.",
+      "note": "A ranking aid, not a forecast: scores overstate risk for customers who stayed.",
+      "project": "customer-churn-analysis",
+      "source": "",
+      "domain": "Customer analytics"
+    }
+  ]
+}

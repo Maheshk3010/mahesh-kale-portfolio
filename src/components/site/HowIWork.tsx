@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { inView, revealUp, stagger } from "@/lib/motion";
@@ -103,6 +104,13 @@ export function HowIWork() {
           );
         })}
       </motion.ol>
+      <p className="mt-8 text-sm text-muted-foreground">
+        Every KPI behind these numbers is defined in the{" "}
+        <Link to="/kpis" className="font-semibold text-primary underline underline-offset-4">
+          KPI dictionary
+        </Link>
+        .
+      </p>
     </Section>
   );
 }

@@ -12,7 +12,9 @@ export const Route = createFileRoute("/sitemap.xml")({
               (p) =>
                 `<url><loc>${site.url}/projects/${p.slug}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
             )
-            .join("")}</urlset>`,
+            .join(
+              "",
+            )}<url><loc>${site.url}/kpis</loc><changefreq>monthly</changefreq><priority>0.6</priority></url></urlset>`,
           { headers: { "Content-Type": "application/xml; charset=utf-8" } },
         ),
     },
