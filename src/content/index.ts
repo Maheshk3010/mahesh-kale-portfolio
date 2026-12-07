@@ -85,7 +85,17 @@ export const SITE_URL = "https://mahesh-kale-portfolio.vercel.app";
 
 export const profile = profileJson;
 export const contact = contactJson;
-export const resume = resumeJson as { url: string; filename: string; updated: string };
+export interface ResumeVersion {
+  label: string;
+  url: string;
+  filename: string;
+}
+export const resume = resumeJson as {
+  url: string;
+  filename: string;
+  updated: string;
+  versions: ResumeVersion[];
+};
 export const hasResume = resume.url.trim().length > 0;
 
 const allProjects = projectsJson.projects as unknown as Project[];

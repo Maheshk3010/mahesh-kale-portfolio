@@ -192,7 +192,10 @@ export function answer(raw: string): MahiAnswer {
 
   if (has(q, ["resume", "cv"]))
     return hasResume
-      ? { text: "Here is the resume.", links: [{ label: "Download resume", href: resume.url }] }
+      ? {
+          text: "There are two versions: one for Data Analyst roles and one for MIS Analyst / MIS Executive roles.",
+          links: resume.versions.map((v) => ({ label: v.label, href: v.url })),
+        }
       : {
           text: "The resume isn't uploaded to the site yet. You can ask for it by email.",
           links: [contactLinks[0]],

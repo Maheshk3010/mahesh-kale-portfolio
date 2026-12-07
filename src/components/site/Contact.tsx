@@ -62,13 +62,18 @@ export function Contact() {
       </motion.div>
       <p className="mt-6 text-sm text-muted-foreground">
         {hasResume ? (
-          <a
-            href={resume.url}
-            download={resume.filename}
-            className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
-          >
-            <Download className="h-4 w-4" /> Download resume (PDF)
-          </a>
+          <span className="flex flex-wrap gap-x-6">
+            {resume.versions.map((v) => (
+              <a
+                key={v.url}
+                href={v.url}
+                download={v.filename}
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                <Download className="h-4 w-4" /> {v.label} (PDF)
+              </a>
+            ))}
+          </span>
         ) : (
           "Resume available on request by email."
         )}

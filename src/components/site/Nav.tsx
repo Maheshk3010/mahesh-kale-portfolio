@@ -104,13 +104,19 @@ export function Nav() {
                   </li>
                 ))}
               </ul>
-              {hasResume && (
-                <Button asChild className="mt-6 w-full">
-                  <a href={resume.url} download={resume.filename}>
-                    <Download /> Download resume
-                  </a>
-                </Button>
-              )}
+              {hasResume &&
+                resume.versions.map((v, i) => (
+                  <Button
+                    key={v.url}
+                    asChild
+                    variant={i === 0 ? "default" : "outline"}
+                    className={`${i === 0 ? "mt-6" : "mt-2"} w-full`}
+                  >
+                    <a href={v.url} download={v.filename}>
+                      <Download /> {v.label}
+                    </a>
+                  </Button>
+                ))}
             </SheetContent>
           </Sheet>
         </div>

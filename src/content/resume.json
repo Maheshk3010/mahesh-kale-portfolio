@@ -1,7 +1,18 @@
 {
-  "_howTo": "Put the real PDF at public/resume/Mahesh_Kale_Resume.pdf, then set url to /resume/Mahesh_Kale_Resume.pdf. While url is empty, all resume download buttons stay hidden.",
-  "url": "/resume/Mahesh_Kale_Resume.pdf",
-  "filename": "Mahesh_Kale_Resume.pdf",
+  "_howTo": "versions: every resume shown on the site. url/filename = the default one used by single buttons (hero, top nav). Web copies have no phone number.",
+  "url": "/resume/Mahesh_Kale_Data_Analyst_Resume.pdf",
+  "filename": "Mahesh_Kale_Data_Analyst_Resume.pdf",
   "updated": "2026-12-07",
-  "_note": "Web copy without the phone number (phone stays off the public site unless Mahesh approves it)."
+  "versions": [
+    {
+      "label": "Data Analyst resume",
+      "url": "/resume/Mahesh_Kale_Data_Analyst_Resume.pdf",
+      "filename": "Mahesh_Kale_Data_Analyst_Resume.pdf"
+    },
+    {
+      "label": "MIS Analyst resume",
+      "url": "/resume/Mahesh_Kale_MIS_Analyst_Resume.pdf",
+      "filename": "Mahesh_Kale_MIS_Analyst_Resume.pdf"
+    }
+  ]
 }
