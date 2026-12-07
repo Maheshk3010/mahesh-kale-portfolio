@@ -4,7 +4,8 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
 import { Projects } from "@/components/site/Projects";
-import { MisWorkflow } from "@/components/site/MisWorkflow";
+import { HowIWork } from "@/components/site/HowIWork";
+import { Domains } from "@/components/site/Domains";
 import { Experience } from "@/components/site/Experience";
 import { Skills } from "@/components/site/Skills";
 import { Certifications } from "@/components/site/Certifications";
@@ -71,7 +72,8 @@ function Index() {
         <Hero />
         <About />
         <Projects />
-        <MisWorkflow />
+        <HowIWork />
+        <Domains />
         <Experience />
         <Skills />
         <Certifications />
