@@ -42,5 +42,6 @@
       "label": "planted data errors caught by reconciliation (Loan MIS, synthetic test data)",
       "source": "Loan-Portfolio-Collections-MIS tests/test_project.py::test_lms_reconciliation_finds_every_planted_error"
     }
-  ]
+  ],
+  "currently": "Building a Power BI version of the Loan Collections MIS and practising SQL case studies."
 }

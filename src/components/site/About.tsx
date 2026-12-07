@@ -53,6 +53,12 @@ export function About() {
               <dt className="label-mono text-muted-foreground">Availability</dt>
               <dd className="mt-2">{profile.availability}</dd>
             </div>
+            {profile.currently && (
+              <div className="bg-background p-4 sm:col-span-2">
+                <dt className="label-mono text-muted-foreground">Currently</dt>
+                <dd className="mt-2">{profile.currently}</dd>
+              </div>
+            )}
             {degree && (
               <div className="bg-background p-4 sm:col-span-2">
                 <dt className="label-mono text-muted-foreground">Education</dt>

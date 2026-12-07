@@ -1,15 +1,34 @@
 {
   "experience": [
     {
+      "company": "Self-directed",
+      "role": "Independent Data Analytics Projects",
+      "type": "projects",
+      "period": "Mar 2026 – Present",
+      "location": "Pune, Maharashtra, India",
+      "responsibilities": [
+        "Published two exploratory analyses on Kaggle: e-commerce sales (9,800 orders) and Netflix titles (Aug 2026).",
+        "Built a one-page Power BI retail sales dashboard with KPI cards, six charts and slicers (Sep 2026).",
+        "Built five end-to-end projects in SQL, Python and Advanced Excel (BFSI collections MIS, operations MIS, sales, churn and retention), each with SQL cross-checks and tests (Dec 2026).",
+        "Currently building a Power BI version of the Loan Collections MIS."
+      ],
+      "tools": ["SQL", "Python", "Advanced Excel", "Power BI"],
+      "verified": true,
+      "pendingNote": "Dates from the Kaggle/GitHub commit history (Aug 2026), the Power BI file (saved 15 Sep 2026) and the project repositories (Dec 2026)."
+    },
+    {
       "company": "ExcelR, Pune",
       "role": "Data Scientist Intern",
       "type": "internship",
       "period": "Sep 2025 – Feb 2026",
       "location": "Pune, Maharashtra, India",
-      "responsibilities": [],
-      "tools": [],
+      "responsibilities": [
+        "Cleaned and explored structured datasets with Python, Pandas, NumPy and Seaborn for analysis and machine-learning assignments.",
+        "Wrote SQL queries with joins and aggregations, evaluated scikit-learn models and built Power BI visuals to present findings."
+      ],
+      "tools": ["Python", "Pandas", "NumPy", "Seaborn", "SQL", "scikit-learn", "Power BI"],
       "verified": true,
-      "pendingNote": "Responsibilities and tools left out until Mahesh confirms them or a document is available (7 Dec 2026)."
+      "pendingNote": "Responsibilities taken from Mahesh's own resume (confirmed by him, 7 Dec 2026)."
     }
   ]
 }

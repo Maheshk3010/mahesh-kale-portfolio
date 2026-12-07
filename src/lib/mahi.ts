@@ -203,6 +203,15 @@ export function answer(raw: string): MahiAnswer {
         };
 
   if (
+    has(q, ["currently", "working on", "doing now", "gap", "recent", "after internship", "since"])
+  )
+    return {
+      text: `After the ExcelR internship ended in February 2026 he has been building portfolio work on his own: two Kaggle analyses (Aug 2026), a Power BI retail dashboard (Sep 2026) and five end-to-end SQL, Python and Excel projects (Dec 2026). Currently: ${profile.currently}`,
+      links: [{ label: "Experience", href: "/#experience" }],
+      suggestions: ["Show all projects", "Email Mahesh"],
+    };
+
+  if (
     has(q, [
       "available",
       "availability",
