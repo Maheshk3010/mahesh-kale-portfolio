@@ -9,7 +9,13 @@ export const skillGroups = [
   {
     name: "Power BI",
     match: ["Power BI", "DAX", "Power Query"],
-    items: ["DAX measures", "Power Query", "Data modelling", "KPI dashboards", "Drill-through"],
+    items: [
+      "DAX measures",
+      "Power Query",
+      "KPI cards",
+      "Slicers & filters",
+      "Interactive dashboards",
+    ],
   },
   {
     name: "Advanced Excel",

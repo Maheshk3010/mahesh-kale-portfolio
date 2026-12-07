@@ -20,6 +20,8 @@ export interface Project {
   tier: "main" | "supporting";
   status: ProjectStatus;
   evidenceStatus: EvidenceStatus;
+  /** Public notebook (e.g. Kaggle) when the work also lives there. */
+  notebook?: string;
   visible: boolean;
   category: string;
   summary: string;

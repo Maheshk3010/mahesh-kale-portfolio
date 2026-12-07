@@ -30,7 +30,7 @@ export function Projects() {
         <div className="mt-16">
           <h3 className="font-display text-2xl font-bold tracking-tight">Supporting projects</h3>
           <p className="mt-2 text-muted-foreground">
-            Additional Python, predictive-analytics and machine-learning work.
+            A Power BI report, exploratory Python notebooks and machine-learning work.
           </p>
           <motion.ul
             variants={stagger(0, 0.06)}
@@ -51,6 +51,24 @@ export function Projects() {
                   <StatusBadge status={p.status} />
                 </div>
                 <p className="mt-1 label-mono text-muted-foreground">{p.category}</p>
+                {p.evidence.screenshots[0] && (
+                  <a
+                    href={p.evidence.screenshots[0].src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 block overflow-hidden rounded-md border border-border"
+                  >
+                    <img
+                      src={p.evidence.screenshots[0].src}
+                      alt={p.evidence.screenshots[0].alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={1166}
+                      height={655}
+                      className="h-auto w-full"
+                    />
+                  </a>
+                )}
                 <p className="mt-3 leading-7 text-foreground/90">{p.summary}</p>
                 {p.findings.length > 0 && (
                   <div className="mt-4">
@@ -85,17 +103,30 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
-                {p.github && (
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary hover:underline"
-                  >
-                    <Github className="h-4 w-4" /> GitHub repository
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                )}
+                <div className="mt-5 flex flex-wrap gap-x-6">
+                  {p.notebook && (
+                    <a
+                      href={p.notebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                    >
+                      Kaggle notebook
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                    >
+                      <Github className="h-4 w-4" /> GitHub repository
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
               </motion.li>
             ))}
           </motion.ul>

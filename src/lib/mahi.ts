@@ -10,6 +10,7 @@ import {
   hasResume,
   skillGroups,
   mainProjects,
+  projects,
   profile,
   resume,
 } from "@/content";
@@ -262,7 +263,10 @@ export function answer(raw: string): MahiAnswer {
     return {
       text: `${mainProjects.length} end-to-end projects, each from raw data to a checked report:\n${mainProjects
         .map((p, i) => `${i + 1}. ${p.title} (${p.category}): ${p.tools.slice(0, 4).join(", ")}`)
-        .join("\n")}\n\nAsk about any one for its key finding.`,
+        .join("\n")}\n\nAlso: ${projects
+        .filter((p) => p.tier === "supporting")
+        .map((p) => p.title)
+        .join(", ")}.\n\nAsk about any one for its key finding.`,
       links: mainProjects.map((p) => ({ label: p.title, href: `/projects/${p.slug}` })),
       suggestions: ["Which project should I look at first?", "What are his skills?"],
     };
@@ -309,8 +313,11 @@ export function answer(raw: string): MahiAnswer {
 
   if (has(q, ["power bi", "dashboard", "tableau"]))
     return {
-      text: "Power BI is one of his core tools. A Power BI version of the Loan MIS dashboard is still being built, so it is not shown yet. The Loan project has a finished one-page Excel dashboard.",
-      links: [{ label: "Loan MIS case study", href: "/projects/loan-portfolio-collections-mis" }],
+      text: "Power BI is one of his core tools. His Retail Sales Transaction Dashboard is a one-page Power BI report with KPI cards, six charts and slicers for customer type, payment method and store. The Loan MIS project also has a one-page Excel dashboard.",
+      links: [
+        { label: "Power BI dashboard", href: "/#retail-sales-power-bi" },
+        { label: "Loan MIS case study", href: "/projects/loan-portfolio-collections-mis" },
+      ],
     };
 
   if (
@@ -319,8 +326,8 @@ export function answer(raw: string): MahiAnswer {
     return {
       text: `${skillGroups
         .map((g) => {
-          const used = mainProjects.filter((p) => p.tools.some((t) => g.match.includes(t))).length;
-          return `${g.name}: ${g.items.join(", ")}${used ? ` (used in ${used} of ${mainProjects.length} projects)` : " (no finished project uses it yet)"}`;
+          const used = projects.filter((p) => p.tools.some((t) => g.match.includes(t)));
+          return `${g.name}: ${g.items.join(", ")}${used.length ? ` (used in ${used.length} project${used.length > 1 ? "s" : ""}, e.g. ${used[0].title})` : ""}`;
         })
         .join("\n\n")}\n\nFocus areas: ${profile.focusAreas.join(", ")}.`,
       links: [{ label: "Skills section", href: "/#skills" }],

@@ -394,6 +394,42 @@
       "evidenceStatus": "pending-upload"
     },
     {
+      "slug": "retail-sales-power-bi",
+      "title": "Retail Sales Transaction Dashboard",
+      "tier": "supporting",
+      "status": "completed",
+      "visible": true,
+      "category": "Power BI dashboard",
+      "summary": "One-page Power BI report on retail transactions: KPI cards, sales by customer type, payment method, category and store, with slicers for customer type, payment method and store location.",
+      "problem": "",
+      "objective": "",
+      "dataset": "Retail sales transactions dataset",
+      "datasetSource": "",
+      "tools": ["Power BI", "Power Query", "DAX"],
+      "implementation": [],
+      "findings": [
+        "Total sales of 569.89K; online payments made up 37.2% of sales",
+        "Chicago was the top store at 165.67K; Houston sold about half as much (51.8%)"
+      ],
+      "results": [],
+      "limitations": [
+        "The .pbix file and data are not yet on GitHub, so the report can be seen here only as a screenshot"
+      ],
+      "github": "",
+      "evidence": {
+        "screenshots": [
+          {
+            "src": "/projects/retail-sales-power-bi/01_dashboard.webp",
+            "alt": "Power BI retail sales dashboard with four KPI cards, bar, donut, treemap, scatter, funnel and ribbon charts and slicers",
+            "caption": "Power BI report, built in Power BI Desktop"
+          }
+        ],
+        "sqlSample": "",
+        "validationNotes": ""
+      },
+      "evidenceStatus": "pending-upload"
+    },
+    {
       "slug": "customer-churn-prediction",
       "title": "Customer Churn Prediction",
       "tier": "supporting",
@@ -434,28 +470,32 @@
       "title": "E-Commerce Sales Analysis",
       "tier": "supporting",
       "status": "completed",
-      "visible": false,
+      "visible": true,
       "category": "Exploratory analysis",
-      "summary": "Exploratory analysis of e-commerce sales across products, categories, regions, customer segments and time.",
+      "summary": "Exploratory analysis of 9,800 Superstore orders: sales by year, month, category, sub-category, region, state, segment and shipping mode.",
       "problem": "",
       "objective": "",
-      "dataset": "",
+      "dataset": "Superstore sales (Kaggle): 9,800 orders, 18 columns",
       "datasetSource": "",
-      "tools": ["Python", "Pandas"],
+      "tools": ["Python", "Pandas", "Matplotlib", "Jupyter"],
       "implementation": [],
-      "findings": [],
+      "findings": [
+        "Technology was the top category, West the top region and Consumer the top segment by sales",
+        "Phones led the sub-categories; November was the strongest month and California the top state"
+      ],
       "results": [],
-      "limitations": [],
-      "github": "",
+      "limitations": [
+        "Descriptive only: totals by group, no profit or margin view and no test of whether differences are meaningful",
+        "Missing postal codes were filled with 0 rather than investigated"
+      ],
+      "github": "https://github.com/Maheshk3010/Ecommerce-Sales-Analytics",
       "evidence": {
         "screenshots": [],
         "sqlSample": "",
         "validationNotes": ""
       },
-      "pending": {
-        "note": "Hidden: no repository link in the source. Add the GitHub URL, confirm status and tools, then set visible=true."
-      },
-      "evidenceStatus": "pending-upload"
+      "evidenceStatus": "pending-upload",
+      "notebook": "https://www.kaggle.com/code/maheshskale/e-commerce-sales-analysis"
     },
     {
       "slug": "product-recommendation-system",
@@ -554,28 +594,32 @@
       "title": "Netflix Popular Movies Analysis",
       "tier": "supporting",
       "status": "completed",
-      "visible": false,
+      "visible": true,
       "category": "Exploratory analysis",
-      "summary": "Exploratory analysis of movie release patterns, genres, ratings and popularity.",
+      "summary": "Cleaning and exploring 9,957 Netflix titles: text years and durations parsed into numbers, then release, genre, rating and vote patterns.",
       "problem": "",
       "objective": "",
-      "dataset": "",
+      "dataset": "Netflix popular movies (Kaggle): 9,957 titles, 9 columns",
       "datasetSource": "",
-      "tools": ["Python", "Pandas"],
+      "tools": ["Python", "Pandas", "Matplotlib", "Jupyter"],
       "implementation": [],
-      "findings": [],
+      "findings": [
+        "Parsed messy text fields such as '(2015–2022)' and '58 min' into release year and duration in minutes",
+        "Ratings for the 8,784 rated titles average 6.8 (median 6.9)"
+      ],
       "results": [],
-      "limitations": [],
-      "github": "",
+      "limitations": [
+        "The dataset mixes films and TV series, so 'movies' is loose",
+        "1,173 missing ratings were filled with the median, which narrows the rating distribution"
+      ],
+      "github": "https://github.com/Maheshk3010/Data-Analytics-Kaggle-Projects",
       "evidence": {
         "screenshots": [],
         "sqlSample": "",
         "validationNotes": ""
       },
-      "pending": {
-        "note": "Hidden: no repository link in the source. Add the GitHub URL, confirm status and tools, then set visible=true."
-      },
-      "evidenceStatus": "pending-upload"
+      "evidenceStatus": "verified-notebook",
+      "notebook": "https://www.kaggle.com/code/maheshskale/netflix-popular-movies-data-analysis"
     }
   ]
 }
