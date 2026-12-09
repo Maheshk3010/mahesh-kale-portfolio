@@ -44,55 +44,67 @@ export function Projects() {
                 key={p.slug}
                 id={p.slug}
                 variants={revealUp}
-                className="glass-card flex scroll-mt-20 flex-col p-5"
+                className="glass-card flex scroll-mt-20 flex-col p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h4 className="min-w-0 font-display text-lg font-bold leading-snug">{p.title}</h4>
                   <StatusBadge status={p.status} />
                 </div>
                 <p className="mt-1 label-mono text-muted-foreground">{p.category}</p>
-                {p.evidence.screenshots[0] && (
-                  <a
-                    href={p.evidence.screenshots[0].src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 block overflow-hidden rounded-md border border-border"
-                  >
-                    <img
-                      src={p.evidence.screenshots[0].src}
-                      alt={p.evidence.screenshots[0].alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={1166}
-                      height={655}
-                      className="h-auto w-full"
-                    />
-                  </a>
-                )}
                 <p className="mt-3 leading-7 text-foreground/90">{p.summary}</p>
-                {p.findings.length > 0 && (
-                  <div className="mt-4">
-                    <p className="label-mono text-primary">Key findings</p>
-                    <ul className="mt-2 grid gap-1.5 text-sm leading-6">
-                      {p.findings.map((f) => (
-                        <li key={f} className="flex gap-3">
-                          <span className="mt-2.5 h-1 w-1 shrink-0 bg-primary" aria-hidden="true" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {p.limitations.length > 0 && (
-                  <details className="mt-4 text-sm">
-                    <summary className="cursor-pointer font-semibold text-muted-foreground hover:text-foreground">
-                      Limitations ({p.limitations.length})
+                {(p.evidence.screenshots[0] ||
+                  p.findings.length > 0 ||
+                  p.limitations.length > 0) && (
+                  <details className="group mt-3 text-sm" open={p.evidence.screenshots.length > 0}>
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary hover:underline">
+                      {p.evidence.screenshots[0]
+                        ? "Screenshot, findings and limitations"
+                        : "Findings and limitations"}
                     </summary>
-                    <ul className="mt-2 grid gap-1.5 leading-6 text-muted-foreground">
-                      {p.limitations.map((l) => (
-                        <li key={l}>– {l}</li>
-                      ))}
-                    </ul>
+                    {p.evidence.screenshots[0] && (
+                      <a
+                        href={p.evidence.screenshots[0].src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 block overflow-hidden rounded-md border border-border"
+                      >
+                        <img
+                          src={p.evidence.screenshots[0].src}
+                          alt={p.evidence.screenshots[0].alt}
+                          loading="lazy"
+                          decoding="async"
+                          width={1166}
+                          height={655}
+                          className="h-auto w-full"
+                        />
+                      </a>
+                    )}
+                    {p.findings.length > 0 && (
+                      <div className="mt-4">
+                        <p className="label-mono text-primary">Key findings</p>
+                        <ul className="mt-2 grid gap-1.5 text-sm leading-6">
+                          {p.findings.map((f) => (
+                            <li key={f} className="flex gap-3">
+                              <span
+                                className="mt-2.5 h-1 w-1 shrink-0 bg-primary"
+                                aria-hidden="true"
+                              />
+                              {f}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {p.limitations.length > 0 && (
+                      <div className="mt-4">
+                        <p className="label-mono text-muted-foreground">Limitations</p>
+                        <ul className="mt-2 grid gap-1.5 leading-6 text-muted-foreground">
+                          {p.limitations.map((l) => (
+                            <li key={l}>– {l}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </details>
                 )}
                 <div className="flex-1" />

@@ -22,14 +22,14 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`relative mx-auto w-full max-w-7xl scroll-mt-16 px-5 py-16 sm:px-8 md:py-24 ${className}`}
+      className={`relative mx-auto w-full max-w-7xl scroll-mt-16 px-5 py-12 sm:px-8 md:py-20 ${className}`}
     >
       <motion.header
         variants={revealUp}
         initial="hidden"
         whileInView="visible"
         viewport={inView}
-        className="mb-10 max-w-3xl md:mb-14"
+        className="mb-8 max-w-3xl md:mb-12"
       >
         {eyebrow && <p className="label-mono text-primary">{eyebrow}</p>}
         <h2

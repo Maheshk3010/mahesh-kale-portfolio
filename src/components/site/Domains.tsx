@@ -87,20 +87,20 @@ export function Domains() {
         initial="hidden"
         whileInView="visible"
         viewport={inView}
-        className="grid gap-4 md:grid-cols-2"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         {domains.map((d) => (
-          <motion.article key={d.name} variants={revealUp} className="glass-card p-5 sm:p-6">
-            <h3 className="font-display text-xl font-bold">{d.name}</h3>
+          <motion.article key={d.name} variants={revealUp} className="glass-card p-4 sm:p-5">
+            <h3 className="font-display text-lg font-bold">{d.name}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{d.note}</p>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Terms used in ${d.name}`}>
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`Terms used in ${d.name}`}>
               {d.terms.map((t) => (
                 <li key={t} className="tag">
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="label-mono mt-5 text-muted-foreground">
+            <p className="label-mono mt-4 text-muted-foreground">
               {d.projects.length > 1 ? "Projects" : "Project"}
             </p>
             <ul className="mt-2 space-y-1">
