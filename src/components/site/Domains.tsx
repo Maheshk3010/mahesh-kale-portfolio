@@ -2,77 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { inView, revealUp, stagger } from "@/lib/motion";
 import { Section } from "./Section";
-
-/** Only domains backed by a finished project. All data is public or synthetic practice data. */
-const domains = [
-  {
-    name: "Banking & lending (BFSI)",
-    note: "Synthetic loan book for a fictional NBFC",
-    terms: [
-      "DPD buckets",
-      "SMA-0/1/2, NPA",
-      "GNPA %",
-      "Collection efficiency",
-      "NACH bounce",
-      "Roll rates",
-      "Vintage",
-    ],
-    projects: [
-      { slug: "loan-portfolio-collections-mis", title: "Loan Portfolio & Collections MIS" },
-    ],
-  },
-  {
-    name: "E-commerce & retail",
-    note: "Public Olist and UCI Online Retail II data",
-    terms: [
-      "Revenue & AOV",
-      "Delivery vs promise",
-      "Late rate",
-      "Review scores",
-      "Cohort retention",
-      "RFM",
-    ],
-    projects: [
-      {
-        slug: "sales-performance-intelligence",
-        title: "Sales & Delivery Performance Intelligence",
-      },
-      { slug: "customer-retention-cohort", title: "Customer Retention & Cohort Intelligence" },
-    ],
-  },
-  {
-    name: "Customer analytics",
-    note: "Public IBM Telco sample and UCI retail data",
-    terms: [
-      "Churn drivers",
-      "Like-with-like comparison",
-      "Risk scoring",
-      "Lift & capture",
-      "Retention offer value",
-    ],
-    projects: [
-      { slug: "customer-churn-analysis", title: "Customer Churn Analysis" },
-      { slug: "customer-retention-cohort", title: "Customer Retention & Cohort Intelligence" },
-    ],
-  },
-  {
-    name: "Operations MIS",
-    note: "Synthetic fulfilment data for a fictional company",
-    terms: [
-      "Target vs actual",
-      "SLA / TAT",
-      "On-time %",
-      "Ops vs billing reconciliation",
-      "Exception lists",
-    ],
-    projects: [
-      {
-        slug: "mis-reporting-automation",
-        title: "MIS Reporting Automation & Operations Performance",
-      },
-    ],
-  },
-] as const;
+import { domains } from "@/content/sections";
 
 export function Domains() {
   return (

@@ -3,55 +3,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { inView, revealUp, stagger } from "@/lib/motion";
 import { Section } from "./Section";
-
-const GH = "https://github.com/Maheshk3010";
-
-/** Each step shows a real result from a project and links to the file that proves it. */
-const steps = [
-  {
-    title: "Raw data",
-    what: "Start from the exports as they arrive, and write down what is wrong with them.",
-    proof:
-      "11,588 order rows arrived; 60 were exact duplicates and 461 branch names were spelled differently.",
-    project: "MIS Reporting (synthetic data)",
-    href: `${GH}/MIS-Reporting-Automation-Operations-Performance/blob/main/output/validation_log.csv`,
-    file: "validation_log.csv",
-  },
-  {
-    title: "Clean & validate",
-    what: "Every rule is logged with the rows it touched. Bad rows go to an exception list, not the bin.",
-    proof: "70 rows excluded, each with a reason and an owner to follow up.",
-    project: "MIS Reporting (synthetic data)",
-    href: `${GH}/MIS-Reporting-Automation-Operations-Performance/blob/main/output/exceptions.csv`,
-    file: "exceptions.csv",
-  },
-  {
-    title: "Reconcile",
-    what: "Match one system against another, so totals that don't agree are found before the report goes out.",
-    proof: "40 shipped orders worth ₹1.30 lakh had never been invoiced.",
-    project: "MIS Reporting (synthetic data)",
-    href: `${GH}/MIS-Reporting-Automation-Operations-Performance/blob/main/output/reconciliation_summary.csv`,
-    file: "reconciliation_summary.csv",
-  },
-  {
-    title: "Check twice",
-    what: "KPIs are rebuilt in SQL and the run stops if SQL and Python disagree. Excel recalculates them with formulas.",
-    proof:
-      "All 5 projects have an SQL cross-check; the Loan MIS workbook's Checks sheet shows 8 of 8 YES.",
-    project: "Loan Portfolio & Collections MIS",
-    href: `${GH}/Loan-Portfolio-Collections-MIS/blob/main/src/sql_check.py`,
-    file: "sql_check.py",
-  },
-  {
-    title: "Report & decide",
-    what: "Say what the number means, what it doesn't prove, and what to do next.",
-    proof:
-      "GNPA reached 5.8%, but at the June book size it would be 4.5%, so part of the rise is the smaller book.",
-    project: "Loan Portfolio & Collections MIS",
-    href: "/projects/loan-portfolio-collections-mis",
-    file: "case study",
-  },
-] as const;
+import { steps } from "@/content/sections";
 
 export function HowIWork() {
   return (
