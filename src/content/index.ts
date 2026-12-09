@@ -132,6 +132,6 @@ export const site = {
   url: SITE_URL,
   title: "Mahesh Kale — Data Analyst & MIS Reporting Portfolio",
   description:
-    "Mahesh Kale is a Pune-based Data Analyst focused on SQL, Advanced Excel and Python for data cleaning, validation, reconciliation and MIS reporting.",
+    "Mahesh Kale is a Pune-based Data Analyst focused on SQL, Advanced Excel, Power BI and Python for data cleaning, validation, reconciliation and MIS reporting.",
   image: `${SITE_URL}/images/og-mahesh-kale.jpg`,
 };
