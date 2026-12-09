@@ -7,14 +7,41 @@
       "period": "Mar 2026 – Present",
       "location": "Pune, Maharashtra, India",
       "responsibilities": [
+        "Self-directed work between internships: SQL, Power BI and Python practice.",
         "Published two exploratory analyses on Kaggle: e-commerce sales (9,800 orders) and Netflix titles (Aug 2026).",
-        "Built a one-page Power BI retail sales dashboard with KPI cards, six charts and slicers (Sep 2026).",
+        "Built a one-page Power BI retail sales dashboard with KPI cards, six charts and slicers (last edited Sep 2026).",
         "Built five end-to-end projects in SQL, Python and Advanced Excel (BFSI collections MIS, operations MIS, sales, churn and retention), each with SQL cross-checks and tests (Dec 2026).",
         "Currently building a Power BI version of the Loan Collections MIS."
       ],
       "tools": ["SQL", "Python", "Advanced Excel", "Power BI"],
       "verified": true,
       "pendingNote": "Dates from the Kaggle/GitHub commit history (Aug 2026), the Power BI file (saved 15 Sep 2026) and the project repositories (Dec 2026)."
+    },
+    {
+      "company": "Codveda Technologies (virtual)",
+      "role": "Python Development Intern",
+      "type": "internship",
+      "period": "Jul 2026 – Aug 2026",
+      "location": "Remote",
+      "responsibilities": [
+        "Virtual internship with Python programming tasks at basic, intermediate and advanced levels, covering input validation, file handling, JSON/CSV storage, HTTP requests and error handling."
+      ],
+      "tools": ["Python", "Git"],
+      "verified": true,
+      "pendingNote": "Offer letter ID CV/A1/81210 dated 10 Jul 2026 and the Codveda task list seen 9 Dec 2026. No completion certificate (paid). Bullet kept general until Mahesh confirms which tasks he submitted."
+    },
+    {
+      "company": "Sysslan IT Solutions (virtual)",
+      "role": "Business Analytics Intern",
+      "type": "internship",
+      "period": "May 2026 – Jun 2026",
+      "location": "Remote",
+      "responsibilities": [
+        "Virtual internship on a retail sales analytics project: explored and cleaned a retail sales dataset, analysed sales by product category and store, and built a dashboard with KPI cards and interactive filters."
+      ],
+      "tools": ["Power BI", "Excel", "Data cleaning"],
+      "verified": true,
+      "pendingNote": "Offer letter ref SYS-2025-INT-13396 dated 25 May 2026 (title: Business Analytics Intern) and the Sysslan task list (Retail Sales Dashboard). No completion certificate (paid)."
     },
     {
       "company": "ExcelR, Pune",

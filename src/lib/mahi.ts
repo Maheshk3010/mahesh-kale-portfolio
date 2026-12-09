@@ -206,7 +206,7 @@ export function answer(raw: string): MahiAnswer {
     has(q, ["currently", "working on", "doing now", "gap", "recent", "after internship", "since"])
   )
     return {
-      text: `After the ExcelR internship ended in February 2026 he has been building portfolio work on his own: two Kaggle analyses (Aug 2026), a Power BI retail dashboard (Sep 2026) and five end-to-end SQL, Python and Excel projects (Dec 2026). Currently: ${profile.currently}`,
+      text: `After the ExcelR internship ended in February 2026 he did two short virtual internships, Business Analytics at Sysslan IT Solutions (May–Jun 2026) and Python Development at Codveda Technologies (Jul–Aug 2026), and built portfolio work on his own: two Kaggle analyses (Aug 2026), a Power BI retail dashboard and five end-to-end SQL, Python and Excel projects (Dec 2026). Currently: ${profile.currently}`,
       links: [{ label: "Experience", href: "/#experience" }],
       suggestions: ["Show all projects", "Email Mahesh"],
     };
@@ -281,11 +281,13 @@ export function answer(raw: string): MahiAnswer {
     };
 
   if (has(q, ["intern", "experience", "excelr", "company", "worked"])) {
-    const e = experience[0];
+    const interns = experience.filter((x) => x.type === "internship");
     return {
-      text: e
-        ? `${e.role} at ${e.company}, ${e.period}. He also completed the ExcelR Data Science Programme with a Certificate of Excellence (Distinction). He is a fresher; his analysis work is shown in the projects.`
-        : "He is a fresher; his analysis work is shown in the projects.",
+      text: `He is a fresher with ${interns.length} internships:\n• ${interns
+        .map((x) => `${x.role}, ${x.company} (${x.period})`)
+        .join(
+          "\n• ",
+        )}\n\nHe also completed the ExcelR Data Science Programme with a Certificate of Excellence (Distinction). His analysis work is shown in the projects.`,
       links: [{ label: "Experience", href: "/#experience" }],
     };
   }

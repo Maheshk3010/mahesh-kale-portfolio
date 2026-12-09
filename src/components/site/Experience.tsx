@@ -7,7 +7,7 @@ import { Section } from "./Section";
 export function Experience() {
   if (experience.length === 0) return null;
   return (
-    <Section id="experience" eyebrow="Experience" title="Internship and independent work">
+    <Section id="experience" eyebrow="Experience" title="Internships and independent work">
       <ol className="grid gap-6">
         {experience.map((exp) => (
           <motion.li
